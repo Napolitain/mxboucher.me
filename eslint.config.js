@@ -37,7 +37,10 @@ export default defineConfig(
             'sonarjs/cognitive-complexity': ['error', 15],
         },
     },
-    { files: ['src/**', 'public/**'], languageOptions: { globals: globals.browser } },
+    {
+        files: ['src/**', 'public/**', 'redirect/**'],
+        languageOptions: { globals: globals.browser },
+    },
     {
         files: ['*.config.{ts,js}', 'tests/**', 'tools/**'],
         languageOptions: { globals: globals.node },

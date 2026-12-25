@@ -183,6 +183,18 @@
                                 <td>None recorded</td>
                             </tr>
                             <tr>
+                                <td>Plain http and www are redirected to https</td>
+                                <td>
+                                    Someone on the network reading or changing the page. The very
+                                    first plain visit is still exposed
+                                </td>
+                                <td>
+                                    <code>redirect/</code> and <code>src/lib/address.ts</code>; the
+                                    target host is fixed
+                                </td>
+                                <td>D-030</td>
+                            </tr>
+                            <tr>
                                 <td>Lockfile, waiting period and no install scripts</td>
                                 <td>A malicious new package version</td>
                                 <td><code>pnpm-workspace.yaml</code></td>

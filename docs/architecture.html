@@ -83,6 +83,14 @@
                                 "row": 1,
                                 "kind": "external",
                                 "detail": "Serves mxboucher.me: the files with the headers from public/_headers. Runs no code of ours."
+                            },
+                            {
+                                "id": "redirect",
+                                "label": "Redirect Worker",
+                                "column": 5,
+                                "row": 2,
+                                "kind": "external",
+                                "detail": "Sends www.mxboucher.me and plain http to https://mxboucher.me. Secure visits to the main address never reach it."
                             }
                         ],
                         "groups": [
@@ -142,6 +150,17 @@
                                         "from": "dist",
                                         "to": "worker",
                                         "text": "pnpm run deploy"
+                                    }
+                                ]
+                            },
+                            {
+                                "id": "redirecting",
+                                "label": "Other addresses",
+                                "steps": [
+                                    {
+                                        "from": "redirect",
+                                        "to": "worker",
+                                        "text": "Permanent redirect to the same page"
                                     }
                                 ]
                             }

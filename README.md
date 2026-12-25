@@ -25,6 +25,9 @@ keeps earlier, richer versions, which search engines are told to skip.
 `pnpm run deploy` builds the site, checks it and publishes it to mxboucher.me. It needs a Cloudflare sign-in
 (`pnpm exec wrangler login`). Pushing to GitHub runs the checks but does not publish.
 
+`www.mxboucher.me` and plain http are sent to https://mxboucher.me by a second, tiny Worker in `redirect/`.
+Publish it with `pnpm run deploy:redirect`, only after changing it.
+
 To add a project, write its Markdown file in `src/content/projects/` and give it a picture in
 [Picture.astro](src/paper/Picture.astro). The browser tests check that every text fits on the screen.
 

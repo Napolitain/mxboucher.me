@@ -12,6 +12,7 @@
         "prepare": "astro sync",
         "build": "astro build",
         "deploy": "pnpm build && pnpm check:dist && wrangler deploy",
+        "deploy:redirect": "wrangler deploy --config redirect/wrangler.jsonc",
         "preview": "wrangler dev --ip 127.0.0.1 --port 4173",
         "check": "astro check --minimumFailingSeverity hint && tsc --noEmit",
         "lint": "eslint . --max-warnings 0",
