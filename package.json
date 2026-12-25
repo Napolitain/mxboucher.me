@@ -9,6 +9,7 @@
     },
     "scripts": {
         "dev": "astro dev",
+        "prepare": "astro sync",
         "build": "astro build",
         "preview": "wrangler dev --ip 127.0.0.1 --port 4173",
         "check": "astro check --minimumFailingSeverity hint && tsc --noEmit",
