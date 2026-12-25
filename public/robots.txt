@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mxboucher.me/sitemap-index.xml

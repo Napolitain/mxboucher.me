@@ -1,0 +1,13 @@
+---
+import Home from '../../../blocks/Home.astro';
+import { heroes, looks, type HeroName, type Look } from '../../../looks';
+
+export function getStaticPaths() {
+    return (Object.keys(looks) as Look[]).flatMap((look) =>
+        (Object.keys(heroes) as HeroName[]).map((hero) => ({ params: { look, hero } })),
+    );
+}
+const { look, hero } = Astro.params;
+---
+
+<Home look={look} hero={hero} indexed={false} />

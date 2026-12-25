@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+@source not '../../docs';
+@import './exhibits.css';
+@import './precision.css';
+@import './cinematic.css';
+
+@font-face {
+    font-family: 'Archivo';
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+    src: url('../assets/fonts/archivo-subset.woff2') format('woff2');
+}
+
+/* Each look sets these. Exhibits read ground, ink and signal, so they repaint with the look. */
+@theme {
+    --font-sans: 'Archivo', system-ui, sans-serif;
+    --color-ground: #edf1f2;
+    --color-ink: #10181d;
+    --color-soft: #4a575f;
+    --color-line: #c3ced2;
+    --color-signal: #ff5a26;
+    --color-signal-text: #b93409;
+    --color-on-signal: #10181d;
+}
+
+@layer base {
+    html {
+        @apply bg-ground font-sans text-ink antialiased;
+        scroll-padding-top: 5rem;
+        text-size-adjust: 100%;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+    h1,
+    h2,
+    h3 {
+        text-wrap: balance;
+    }
+    p {
+        text-wrap: pretty;
+    }
+    :focus-visible {
+        outline: 3px solid var(--color-signal);
+        outline-offset: 4px;
+    }
+}
+
+@layer components {
+    .skip-link {
+        @apply absolute top-2 left-2 z-50 -translate-y-20 bg-ink px-4 py-3 text-ground focus:translate-y-0;
+    }
+    .text-link {
+        @apply inline-block py-1 font-semibold underline decoration-2 underline-offset-[0.3em];
+        text-decoration-color: var(--color-signal);
+        transition: text-underline-offset 0.2s;
+    }
+    .text-link:hover {
+        text-underline-offset: 0.45em;
+    }
+    .button {
+        @apply inline-block bg-signal px-6 py-3.5 font-semibold text-on-signal;
+        transition: background-color 0.2s;
+    }
+    .button:hover {
+        background-color: color-mix(in oklab, var(--color-signal) 86%, var(--color-ink));
+    }
+    .site-header {
+        @apply relative z-20 flex flex-wrap items-center justify-between gap-x-8 px-(--edge) py-4;
+    }
+    .site-name {
+        @apply py-2 font-semibold;
+    }
+    .site-header nav {
+        @apply flex gap-x-5 sm:gap-x-7;
+    }
+    .site-header nav a {
+        @apply py-2 underline-offset-[0.4em] hover:underline;
+    }
+    .lab {
+        @apply mx-auto max-w-4xl px-(--edge) py-20;
+    }
+    .lab h1 {
+        @apply mb-6 text-5xl font-bold tracking-tight;
+    }
+    .lab section {
+        @apply mt-12 border-t border-line pt-6;
+    }
+    .lab h2 {
+        @apply mb-2 text-2xl font-bold;
+    }
+    .lab li {
+        @apply mt-5 grid gap-x-8 sm:grid-cols-[10rem_1fr];
+    }
+    .lab li span {
+        @apply py-1 text-soft;
+    }
+    :root {
+        --edge: clamp(1.25rem, 4vw, 4rem);
+    }
+}

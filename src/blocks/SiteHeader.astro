@@ -1,0 +1,19 @@
+---
+import { person } from '../person';
+---
+
+<header class="site-header">
+    <a class="site-name" data-quiet href="/">
+        {person.name}
+    </a>
+    <nav data-quiet aria-label="Main">
+        <a href="/#work">Work</a>
+        <a class="max-sm:hidden" href={person.github}>
+            GitHub
+        </a>
+        <a class="max-sm:hidden" href={person.linkedin}>
+            LinkedIn
+        </a>
+        <a href={`mailto:${person.email}`}>Email</a>
+    </nav>
+</header>

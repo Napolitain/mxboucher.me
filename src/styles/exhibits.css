@@ -1,0 +1,103 @@
+@layer components {
+    .exhibit-surface {
+        @apply relative overflow-hidden;
+    }
+    .exhibit-surface > :is(canvas, svg) {
+        @apply absolute inset-0 size-full;
+    }
+    .exhibit-surface > canvas {
+        animation: exhibit-appear 0.6s;
+    }
+    @keyframes exhibit-appear {
+        from {
+            opacity: 0;
+        }
+    }
+    .hero [data-quiet] {
+        @apply w-fit;
+    }
+    .hero h1 [data-quiet] {
+        @apply block;
+    }
+    .exhibit-toggle {
+        @apply min-h-11 cursor-pointer font-semibold underline underline-offset-4;
+    }
+    .exhibit-toggle[hidden] {
+        display: none;
+    }
+
+    .shade-0 {
+        fill: color-mix(in srgb, var(--color-ink) 3.5%, var(--color-ground));
+    }
+    .shade-1 {
+        fill: color-mix(in srgb, var(--color-ink) 7%, var(--color-ground));
+    }
+    .shade-2 {
+        fill: color-mix(in srgb, var(--color-ink) 16%, var(--color-ground));
+    }
+    .shade-3 {
+        fill: color-mix(in srgb, var(--color-ink) 28%, var(--color-ground));
+    }
+    .shade-4 {
+        fill: color-mix(in srgb, var(--color-ink) 44%, var(--color-ground));
+    }
+    .shade-5 {
+        fill: color-mix(in srgb, var(--color-ink) 62%, var(--color-ground));
+    }
+    .shade-6 {
+        fill: color-mix(in srgb, var(--color-ink) 83%, var(--color-ground));
+    }
+    .shade-7,
+    .trace-hot {
+        fill: var(--color-signal);
+    }
+    .trace-call {
+        fill: color-mix(in srgb, var(--color-ink) 22%, var(--color-ground));
+    }
+
+    .race {
+        @apply grid w-full min-w-0 gap-x-10 gap-y-4 md:w-auto md:flex-1 md:grid-cols-[1fr_1.3fr_1fr] md:items-end;
+    }
+    .race-result b {
+        @apply block text-4xl font-bold tracking-tight text-ink tabular-nums;
+    }
+    .race-lanes {
+        @apply grid gap-3;
+    }
+    .race-lanes div {
+        @apply grid grid-cols-[1fr_auto] gap-x-4 gap-y-1;
+    }
+    .race-lanes dd {
+        @apply font-semibold text-ink tabular-nums;
+    }
+    .race-lanes meter {
+        @apply col-span-2 h-2 w-full appearance-none border-0;
+        background: color-mix(in srgb, var(--color-ink) 12%, var(--color-ground));
+    }
+    .race-lanes meter::-webkit-meter-bar {
+        @apply h-2 rounded-none border-0;
+        background: color-mix(in srgb, var(--color-ink) 12%, var(--color-ground));
+    }
+    .race-lanes meter::-webkit-meter-optimum-value {
+        background: var(--color-signal);
+    }
+    .race-lanes meter::-moz-meter-bar {
+        background: var(--color-signal);
+    }
+    .race-lanes [data-all-bar]::-webkit-meter-optimum-value {
+        background: color-mix(in srgb, var(--color-ink) 55%, var(--color-ground));
+    }
+    .race-lanes [data-all-bar]::-moz-meter-bar {
+        background: color-mix(in srgb, var(--color-ink) 55%, var(--color-ground));
+    }
+    .race-control {
+        @apply grid gap-1;
+    }
+    .race-control output {
+        @apply font-semibold tabular-nums;
+    }
+    .race-control input {
+        @apply h-11 w-full cursor-pointer;
+        accent-color: var(--color-signal);
+    }
+}

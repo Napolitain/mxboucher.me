@@ -1,0 +1,30 @@
+---
+import Contact from './Contact.astro';
+import Hero from './Hero.astro';
+import SiteHeader from './SiteHeader.astro';
+import Work from './Work.astro';
+import Base from '../layouts/Base.astro';
+import type { HeroName, Look } from '../looks';
+import { person } from '../person';
+
+interface Props {
+    look: Look;
+    hero: HeroName;
+    indexed?: boolean;
+}
+const { look, hero, indexed = true } = Astro.props;
+---
+
+<Base
+    title={`${person.name}, ${person.role.toLowerCase()}`}
+    description="Maxime Boucher makes software fast: backend, infrastructure, video compression, AI and graphics. See the projects and the measurements behind them."
+    look={look}
+    indexed={indexed}
+>
+    <SiteHeader />
+    <main id="main">
+        <Hero hero={hero} />
+        <Work />
+    </main>
+    <Contact />
+</Base>

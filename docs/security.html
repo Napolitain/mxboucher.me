@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Security – mxboucher.me</title>
+        <link rel="stylesheet" href="assets/docs.css" />
+        <script defer src="assets/diagram.js"></script>
+    </head>
+    <body>
+        <nav aria-label="Project records">
+            <a href="architecture.html">Architecture</a
+            ><a href="security.html" aria-current="page">Security</a
+            ><a href="decisions.md">Decisions</a><a href="design/README.md">Design</a
+            ><a href="../README.md">README</a>
+        </nav>
+        <main>
+            <div class="prose">
+                <h1>Security</h1>
+                <p>
+                    What this project trusts, what protects it, and what is still open. It handles
+                    no data from visitors.
+                </p>
+            </div>
+            <section class="diagram" aria-labelledby="boundaries">
+                <h2 id="boundaries">Trust boundaries</h2>
+                <p>Where private facts and other people’s code could get in.</p>
+                <script type="application/json">
+                    {
+                        "nodes": [
+                            {
+                                "id": "cv",
+                                "label": "Resume",
+                                "column": 1,
+                                "row": 1,
+                                "kind": "external",
+                                "detail": "Has more personal details than the site. Facts are rewritten by hand, and no file is copied."
+                            },
+                            {
+                                "id": "registry",
+                                "label": "npm registry",
+                                "column": 1,
+                                "row": 2,
+                                "kind": "external",
+                                "detail": "Astro, Tailwind CSS and development tools."
+                            },
+                            {
+                                "id": "lock",
+                                "label": "Install rules",
+                                "column": 2,
+                                "row": 2,
+                                "kind": "gate",
+                                "detail": "Lockfile, three days of waiting for new versions, no install scripts, and pnpm audit in CI."
+                            },
+                            {
+                                "id": "tree",
+                                "label": "Source",
+                                "column": 3,
+                                "row": 1,
+                                "kind": "store",
+                                "detail": "Public once pushed. Texts are rewritten by hand for this site."
+                            },
+                            {
+                                "id": "private",
+                                "label": "Private detail check",
+                                "column": 4,
+                                "row": 1,
+                                "kind": "gate",
+                                "detail": "tools/check-dist.ts looks for phone numbers, other email addresses and a few personal words."
+                            },
+                            {
+                                "id": "site",
+                                "label": "Public site",
+                                "column": 5,
+                                "row": 1,
+                                "kind": "store",
+                                "detail": "Everything here is public."
+                            },
+                            {
+                                "id": "policy",
+                                "label": "Security policy",
+                                "column": 5,
+                                "row": 2,
+                                "kind": "gate",
+                                "detail": "public/_headers: only our own files may load, and no inline scripts or styles."
+                            },
+                            {
+                                "id": "visitor",
+                                "label": "Visitor",
+                                "column": 5,
+                                "row": 3,
+                                "kind": "actor",
+                                "detail": "Sends us nothing: there are no forms, cookies or trackers."
+                            }
+                        ],
+                        "groups": [],
+                        "flows": [
+                            {
+                                "id": "full",
+                                "label": "Full flow",
+                                "include": ["text", "deps", "visit"]
+                            },
+                            {
+                                "id": "text",
+                                "label": "Personal details",
+                                "steps": [
+                                    {
+                                        "from": "cv",
+                                        "to": "tree",
+                                        "text": "Facts, rewritten by hand"
+                                    },
+                                    {
+                                        "from": "tree",
+                                        "to": "private",
+                                        "text": "Every built file is searched"
+                                    },
+                                    {
+                                        "from": "private",
+                                        "to": "site",
+                                        "text": "Only if nothing is found"
+                                    }
+                                ]
+                            },
+                            {
+                                "id": "deps",
+                                "label": "Dependencies",
+                                "steps": [
+                                    {
+                                        "from": "registry",
+                                        "to": "lock",
+                                        "text": "Packages"
+                                    },
+                                    {
+                                        "from": "lock",
+                                        "to": "tree",
+                                        "text": "Only reviewed versions"
+                                    }
+                                ]
+                            },
+                            {
+                                "id": "visit",
+                                "label": "A visit",
+                                "steps": [
+                                    {
+                                        "from": "site",
+                                        "to": "policy",
+                                        "text": "Files with headers"
+                                    },
+                                    {
+                                        "from": "policy",
+                                        "to": "visitor",
+                                        "text": "The browser blocks everything else"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                </script>
+            </section>
+            <div class="prose">
+                <h2>Protections</h2>
+                <div class="table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Protection</th>
+                                <th scope="col">Against</th>
+                                <th scope="col">Where</th>
+                                <th scope="col">Decision</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Search for private details in the built site</td>
+                                <td>Publishing a phone number or another address by mistake</td>
+                                <td><code>tools/privacy.ts</code>, before every push and in CI</td>
+                                <td>D-014</td>
+                            </tr>
+                            <tr>
+                                <td>Content Security Policy without exceptions</td>
+                                <td>Injected or third-party code</td>
+                                <td><code>public/_headers</code>; a browser test checks it</td>
+                                <td>None recorded</td>
+                            </tr>
+                            <tr>
+                                <td>Lockfile, waiting period and no install scripts</td>
+                                <td>A malicious new package version</td>
+                                <td><code>pnpm-workspace.yaml</code></td>
+                                <td>None recorded</td>
+                            </tr>
+                            <tr>
+                                <td>Actions pinned to commits, read-only token</td>
+                                <td>A changed action or a compromised CI step</td>
+                                <td><code>.github/workflows/ci.yml</code></td>
+                                <td>None recorded</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h2>Known gaps</h2>
+                <div class="table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Gap</th>
+                                <th scope="col">Risk</th>
+                                <th scope="col">Next step</th>
+                                <th scope="col">Decision</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>The search knows patterns, not meaning</td>
+                                <td>A private fact in ordinary words gets through</td>
+                                <td>The user reads new texts before they go online</td>
+                                <td>D-016</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    The search covers the built site, not the source or pictures
+                                </td>
+                                <td>
+                                    Private details in a comment or a picture are published with the
+                                    repository
+                                </td>
+                                <td>Review both before the first push</td>
+                                <td>None recorded</td>
+                            </tr>
+                            <tr>
+                                <td>The key check does not recognize passwords or API tokens</td>
+                                <td>A leaked credential in public history</td>
+                                <td>Turn on GitHub secret scanning</td>
+                                <td>None recorded</td>
+                            </tr>
+                            <tr>
+                                <td>Deployment is not set up</td>
+                                <td>The Cloudflare token will need narrow rights</td>
+                                <td>Allow it only to publish Workers on this zone</td>
+                                <td>D-021</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,35 @@
+---
+import { recording } from './recording';
+import ExhibitFrame from '../ExhibitFrame.astro';
+
+// Without WebGL or scripts, the first threads of the same recording show as a flat chart.
+const WINDOW = 46;
+const calls = recording().filter((call) => call.thread < 3 && call.start < WINDOW);
+const lane = 9;
+const shapes = (hot: boolean) =>
+    calls
+        .filter((call) => call.heat > 0 === hot)
+        .map((call) => {
+            const y = (call.thread + 1) * lane - call.depth - 1;
+            const width = Math.max(0.05, call.length - 0.06).toFixed(2);
+            return `M${call.start.toFixed(2)} ${y}h${width}v.9h-${width}z`;
+        })
+        .join('');
+---
+
+<ExhibitFrame name="trace-flight">
+    <svg
+        slot="fallback"
+        class="trace-still"
+        viewBox={`0 0 ${WINDOW} ${lane * 3}`}
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+    >
+        <path class="trace-call" d={shapes(false)}></path>
+        <path class="trace-hot" d={shapes(true)}></path>
+    </svg>
+    <p slot="caption">
+        A flight through a recording of a running program. Each slab is a function call, stacked on
+        the one that called it. The glowing ones are where the time goes.
+    </p>
+</ExhibitFrame>

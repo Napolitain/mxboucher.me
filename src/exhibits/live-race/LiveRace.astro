@@ -1,0 +1,35 @@
+---
+import ExhibitFrame from '../ExhibitFrame.astro';
+
+const COUNT = 3000;
+const whole = new Intl.NumberFormat('en-US');
+---
+
+<ExhibitFrame name="live-race">
+    <div slot="caption" class="race">
+        <p class="race-result">
+            <b data-ratio>{whole.format((COUNT * (COUNT - 1)) / 2)} comparisons</b>
+            <span data-verdict>
+                to find every pair of touching dots, or far fewer with a better plan.
+            </span>
+        </p>
+        <dl class="race-lanes">
+            <div>
+                <dt>Compare every dot with every other</dt>
+                <dd data-all-ms>&ndash;</dd>
+                <meter min="0" max="1" value="1" data-all-bar aria-hidden="true"></meter>
+            </div>
+            <div>
+                <dt>Compare only with nearby dots</dt>
+                <dd data-nearby-ms>&ndash;</dd>
+                <meter min="0" max="1" value="0" data-nearby-bar aria-hidden="true"></meter>
+            </div>
+        </dl>
+        <label class="race-control">
+            <span>
+                Dots: <output data-count>{whole.format(COUNT)}</output>
+            </span>
+            <input type="range" min="500" max="6000" step="250" value={COUNT} data-dots />
+        </label>
+    </div>
+</ExhibitFrame>

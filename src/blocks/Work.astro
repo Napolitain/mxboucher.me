@@ -1,0 +1,34 @@
+---
+import { getCollection, render } from 'astro:content';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const entries = await Promise.all(
+    projects.map(async (project) => ({
+        ...project.data,
+        Content: (await render(project)).Content,
+    })),
+);
+---
+
+<section class="work" id="work" aria-labelledby="work-title">
+    <h2 id="work-title">Three questions, answered with measurements</h2>
+    {entries.map(({ title, question, fields, links, Content }) => (
+        <article class="project">
+            <div class="project-head">
+                <h3>{question}</h3>
+                <p class="project-fields">{fields.join(', ')}</p>
+            </div>
+            <div class="project-body">
+                <p class="project-name">{title}</p>
+                <Content />
+                <p class="project-links">
+                    {links.map(({ label, url }) => (
+                        <a class="text-link" href={url} aria-label={`${label}: ${title}`}>
+                            {label}
+                        </a>
+                    ))}
+                </p>
+            </div>
+        </article>
+    ))}
+</section>

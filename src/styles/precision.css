@@ -1,0 +1,124 @@
+/* Precision lab: a sheet of measuring paper, ruled lines, wide type and one signal color. */
+@layer components {
+    [data-look='precision'] {
+        @media (prefers-color-scheme: dark) {
+            --color-ground: #10181d;
+            --color-ink: #e9eef0;
+            --color-soft: #a3b1b8;
+            --color-line: #2f3d45;
+            --color-signal-text: #ff7a4f;
+        }
+        :is(h1, h2, h3, .contact-mail) {
+            font-stretch: 118%;
+        }
+        .site-header {
+            @apply border-b border-line;
+        }
+        .hero {
+            @apply relative border-b border-line;
+        }
+        .hero-text {
+            @apply pointer-events-none relative z-10 px-(--edge) pt-[clamp(3rem,10vh,7rem)] pb-10;
+        }
+        .hero-text a {
+            @apply pointer-events-auto;
+        }
+        .hero-words {
+            @apply max-w-[75rem];
+        }
+        h1 {
+            @apply font-bold;
+            font-size: clamp(1.6rem, 8.9vw, 3.4rem);
+            line-height: 1;
+            letter-spacing: -0.035em;
+        }
+        .hero-lead {
+            @apply mt-7 max-w-[34ch] text-xl leading-snug sm:text-2xl;
+        }
+        .hero-actions {
+            @apply mt-8 flex flex-wrap items-center gap-x-8 gap-y-3;
+        }
+        .exhibit-surface {
+            @apply h-[46vh] min-h-72;
+        }
+        .exhibit-caption {
+            @apply relative z-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-1 border-t border-line bg-ground px-(--edge) py-3 text-soft;
+        }
+        .exhibit-caption > p {
+            @apply max-w-[80ch];
+        }
+        .exhibit-caption b {
+            @apply text-ink tabular-nums;
+        }
+        @media (width < 40rem) {
+            /* Narrower letters keep the sentence on two lines. */
+            .hero h1 {
+                font-stretch: 98%;
+            }
+        }
+        @media (width >= 40rem) {
+            h1 {
+                font-size: clamp(3rem, 5.7vw, 6rem);
+            }
+        }
+        @media (width >= 64rem) {
+            /* The picture fills the hero, behind the words or beside them. */
+            .hero:not([data-hero='trace-flight']) {
+                .hero-text {
+                    @apply flex min-h-[min(68vh,44rem)] items-center py-16;
+                }
+                .exhibit {
+                    @apply contents;
+                }
+                .exhibit-surface {
+                    @apply absolute inset-0 h-auto;
+                }
+            }
+            .hero[data-hero='live-race'] {
+                h1 {
+                    @apply max-w-[8.8em];
+                }
+                .exhibit-surface {
+                    @apply left-[58%] border-l border-line;
+                }
+            }
+            .hero[data-hero='trace-flight'] .hero-text {
+                @apply pt-16 pb-8;
+            }
+        }
+        .work {
+            @apply px-(--edge) pt-24 pb-10;
+        }
+        h2 {
+            @apply max-w-[20ch] text-3xl font-bold tracking-tight sm:text-5xl;
+        }
+        .project {
+            @apply mt-14 grid gap-x-16 gap-y-6 border-t border-line pt-8 lg:grid-cols-[1.1fr_1fr];
+        }
+        .project h3 {
+            @apply max-w-[17ch] text-3xl leading-[1.08] font-bold tracking-tight sm:text-4xl;
+        }
+        .project-fields {
+            @apply mt-4 text-soft;
+        }
+        .project-body {
+            @apply max-w-[60ch] text-lg leading-relaxed;
+        }
+        .project-name {
+            @apply mb-2 font-bold text-signal-text;
+        }
+        .project-links,
+        .contact-links {
+            @apply mt-5 flex flex-wrap gap-x-8 gap-y-2;
+        }
+        .contact {
+            @apply mt-20 border-t border-line px-(--edge) py-24;
+        }
+        .contact-mail {
+            @apply mt-8 inline-block py-2 font-bold tracking-tight underline underline-offset-[0.18em];
+            font-size: clamp(1.4rem, 5vw, 4rem);
+            text-decoration-color: var(--color-signal);
+            text-decoration-thickness: 0.06em;
+        }
+    }
+}

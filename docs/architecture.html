@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Architecture – mxboucher.me</title>
+        <link rel="stylesheet" href="assets/docs.css" />
+        <script defer src="assets/diagram.js"></script>
+    </head>
+    <body>
+        <nav aria-label="Project records">
+            <a href="architecture.html" aria-current="page">Architecture</a
+            ><a href="security.html">Security</a><a href="decisions.md">Decisions</a
+            ><a href="design/README.md">Design</a><a href="../README.md">README</a>
+        </nav>
+        <main>
+            <div class="prose">
+                <h1>Architecture</h1>
+                <p>
+                    A site of plain files. Reasons for the choices are in
+                    <a href="decisions.md">decisions.md</a>, above all D-011 to D-013. Trust
+                    boundaries are in <a href="security.html">security.html</a>.
+                </p>
+            </div>
+            <section class="diagram" aria-labelledby="build">
+                <h2 id="build">From source to site</h2>
+                <p>What makes the files, and what tests them.</p>
+                <script type="application/json">
+                    {
+                        "nodes": [
+                            {
+                                "id": "content",
+                                "label": "src/content",
+                                "column": 1,
+                                "row": 1,
+                                "kind": "store",
+                                "detail": "One Markdown file per project. src/content.config.ts checks every field."
+                            },
+                            {
+                                "id": "blocks",
+                                "label": "src/blocks",
+                                "column": 2,
+                                "row": 1,
+                                "kind": "code",
+                                "detail": "The parts of the home page. Home.astro lists them in order."
+                            },
+                            {
+                                "id": "looks",
+                                "label": "src/looks.ts",
+                                "column": 1,
+                                "row": 2,
+                                "kind": "store",
+                                "detail": "The looks and heroes, and which of them visitors see."
+                            },
+                            {
+                                "id": "astro",
+                                "label": "Astro",
+                                "column": 3,
+                                "row": 1,
+                                "kind": "code",
+                                "detail": "Writes plain HTML, CSS and one small script. Also draws the first picture of each exhibit."
+                            },
+                            {
+                                "id": "dist",
+                                "label": "dist/",
+                                "column": 4,
+                                "row": 1,
+                                "kind": "store",
+                                "detail": "The finished site: only files."
+                            },
+                            {
+                                "id": "gates",
+                                "label": "Checks",
+                                "column": 4,
+                                "row": 2,
+                                "kind": "gate",
+                                "detail": "Browser tests, Lighthouse, script size and private details, all on the finished files."
+                            },
+                            {
+                                "id": "worker",
+                                "label": "Cloudflare Worker",
+                                "column": 5,
+                                "row": 1,
+                                "kind": "external",
+                                "detail": "Planned. Serves the files with the headers from public/_headers. Runs no code of ours."
+                            }
+                        ],
+                        "groups": [
+                            {
+                                "label": "Source",
+                                "nodes": ["content", "blocks", "looks"]
+                            }
+                        ],
+                        "flows": [
+                            {
+                                "id": "full",
+                                "label": "Full flow",
+                                "include": ["build", "check", "deploy"]
+                            },
+                            {
+                                "id": "build",
+                                "label": "Build",
+                                "steps": [
+                                    {
+                                        "from": "content",
+                                        "to": "blocks",
+                                        "text": "Project texts, checked against the schema"
+                                    },
+                                    {
+                                        "from": "looks",
+                                        "to": "blocks",
+                                        "text": "The chosen look and hero"
+                                    },
+                                    {
+                                        "from": "blocks",
+                                        "to": "astro",
+                                        "text": "Components"
+                                    },
+                                    {
+                                        "from": "astro",
+                                        "to": "dist",
+                                        "text": "HTML, CSS, scripts and the font"
+                                    }
+                                ]
+                            },
+                            {
+                                "id": "check",
+                                "label": "Check",
+                                "steps": [
+                                    {
+                                        "from": "dist",
+                                        "to": "gates",
+                                        "text": "The same files that visitors get"
+                                    }
+                                ]
+                            },
+                            {
+                                "id": "deploy",
+                                "label": "Deploy (planned)",
+                                "steps": [
+                                    {
+                                        "from": "dist",
+                                        "to": "worker",
+                                        "text": "wrangler deploy"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                </script>
+            </section>
+            <section class="diagram" aria-labelledby="exhibits">
+                <h2 id="exhibits">How an exhibit runs</h2>
+                <p>
+                    Visuals never delay the text, and use no processor time while nobody sees them.
+                </p>
+                <script type="application/json">
+                    {
+                        "nodes": [
+                            {
+                                "id": "page",
+                                "label": "HTML page",
+                                "column": 1,
+                                "row": 1,
+                                "kind": "code",
+                                "detail": "Readable at once, with a static picture for each exhibit."
+                            },
+                            {
+                                "id": "loader",
+                                "label": "loader.ts",
+                                "column": 2,
+                                "row": 1,
+                                "kind": "code",
+                                "detail": "The only script that every page loads. It starts once the page is loaded and idle."
+                            },
+                            {
+                                "id": "registry",
+                                "label": "registry.ts",
+                                "column": 3,
+                                "row": 1,
+                                "kind": "code",
+                                "detail": "Maps a name to a separate download, so libraries load only with the exhibit that uses them."
+                            },
+                            {
+                                "id": "exhibit",
+                                "label": "mount.ts",
+                                "column": 4,
+                                "row": 1,
+                                "kind": "code",
+                                "detail": "One exhibit. It gives back play, pause and destroy, and may draw with anything."
+                            },
+                            {
+                                "id": "playback",
+                                "label": "shouldPlay()",
+                                "column": 2,
+                                "row": 2,
+                                "kind": "gate",
+                                "detail": "src/lib/playback.ts: on screen, tab in front, and motion wanted."
+                            },
+                            {
+                                "id": "worker",
+                                "label": "worker.ts",
+                                "column": 4,
+                                "row": 2,
+                                "kind": "code",
+                                "detail": "Only for the live race: measures both algorithms away from the main thread."
+                            }
+                        ],
+                        "groups": [
+                            {
+                                "label": "Loaded only near the screen",
+                                "nodes": ["exhibit", "worker"]
+                            }
+                        ],
+                        "flows": [
+                            {
+                                "id": "all",
+                                "label": "Full flow",
+                                "include": ["start", "fail"]
+                            },
+                            {
+                                "id": "start",
+                                "label": "Start an exhibit",
+                                "steps": [
+                                    {
+                                        "from": "page",
+                                        "to": "loader",
+                                        "text": "Page loaded, browser idle"
+                                    },
+                                    {
+                                        "from": "loader",
+                                        "to": "registry",
+                                        "text": "The exhibit comes near the screen"
+                                    },
+                                    {
+                                        "from": "registry",
+                                        "to": "exhibit",
+                                        "text": "Download and mount"
+                                    },
+                                    {
+                                        "from": "loader",
+                                        "to": "playback",
+                                        "text": "Seen? Tab in front? Motion wanted?"
+                                    },
+                                    {
+                                        "from": "playback",
+                                        "to": "exhibit",
+                                        "text": "play() or pause()"
+                                    }
+                                ]
+                            },
+                            {
+                                "id": "fail",
+                                "label": "Something is missing",
+                                "steps": [
+                                    {
+                                        "from": "exhibit",
+                                        "to": "loader",
+                                        "text": "Throws, for example without WebGL",
+                                        "blocked": true
+                                    },
+                                    {
+                                        "from": "loader",
+                                        "to": "page",
+                                        "text": "The static picture stays"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                </script>
+            </section>
+            <div class="prose"></div>
+        </main>
+    </body>
+</html>

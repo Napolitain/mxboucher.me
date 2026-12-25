@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+import font from '../assets/fonts/archivo-subset.woff2?url';
+import { chosen, type Look } from '../looks';
+import { person } from '../person';
+
+interface Props {
+    title: string;
+    description: string;
+    look?: Look;
+    indexed?: boolean;
+}
+const { title, description, look = chosen.look, indexed = true } = Astro.props;
+const address = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en" data-look={look}>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        {indexed ? (
+            <link rel="canonical" href={address} />
+        ) : (
+            <meta name="robots" content="noindex" />
+        )}
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={address} />
+        <meta name="author" content={person.name} />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    </head>
+    <body>
+        <a class="skip-link" href="#main">
+            Skip to content
+        </a>
+        <slot />
+    </body>
+</html>

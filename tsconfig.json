@@ -1,0 +1,14 @@
+{
+    "extends": "astro/tsconfigs/strictest",
+    "compilerOptions": {
+        "target": "ES2024",
+        "lib": ["ES2024", "DOM", "DOM.Iterable"],
+        "types": ["node"],
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "erasableSyntaxOnly": true,
+        "noEmit": true
+    },
+    "include": [".astro/types.d.ts", "src", "tests", "tools", "*.config.ts", "*.config.js"],
+    "exclude": ["dist"]
+}

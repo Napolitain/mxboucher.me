@@ -1,0 +1,10 @@
+# Wait before installing newly published versions: most malicious releases are found within days.
+minimumReleaseAge: 4320
+# Dependencies may not run install scripts. These two only optimize or check binaries that already work.
+allowBuilds:
+    esbuild: false
+    workerd: false
+# Security fixes that svgo, which Astro installs, does not ask for yet. Remove once it does.
+overrides:
+    css-what: ^8.1.0
+    domutils: ^4.1.0

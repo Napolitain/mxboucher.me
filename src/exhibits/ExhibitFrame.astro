@@ -1,0 +1,21 @@
+---
+interface Props {
+    name: string;
+}
+const { name } = Astro.props;
+---
+
+<div class="exhibit" data-exhibit={name}>
+    <div class="exhibit-surface" data-exhibit-surface>
+        <slot name="fallback" />
+    </div>
+    <div class="exhibit-caption">
+        <slot name="caption" />
+        <button type="button" class="exhibit-toggle" data-exhibit-toggle data-quiet hidden>
+            Pause
+        </button>
+    </div>
+</div>
+<script>
+    import './loader';
+</script>

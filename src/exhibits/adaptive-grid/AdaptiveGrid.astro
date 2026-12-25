@@ -1,0 +1,41 @@
+---
+import { computeBlocks, groupByShade } from './picture';
+import ExhibitFrame from '../ExhibitFrame.astro';
+
+// The first picture is drawn at build time, so it is there before any script.
+const cols = 96;
+const rows = 48;
+const options = { cols, rows, time: 0, quiet: [{ left: 0, top: 12, right: 60, bottom: 36 }] };
+const blocks = computeBlocks(new Float32Array(cols * rows), options);
+const paths = groupByShade(blocks).map((group) =>
+    group
+        .map((at) => {
+            const [x, y, size] = blocks.data.subarray(at, at + 3) as unknown as [
+                number,
+                number,
+                number,
+            ];
+            const side = size - 0.12;
+            return `M${x} ${y}h${side}v${side}h-${side}z`;
+        })
+        .join(''),
+);
+const whole = new Intl.NumberFormat('en-US');
+---
+
+<ExhibitFrame name="adaptive-grid">
+    <svg
+        slot="fallback"
+        class="adaptive-grid-still"
+        viewBox={`0 0 ${cols} ${rows}`}
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+    >
+        {paths.map((path, shade) => path && <path class={`shade-${shade}`} d={path} />)}
+    </svg>
+    <p slot="caption" data-quiet>
+        This picture takes <b data-blocks>{whole.format(blocks.count)}</b> blocks instead of{' '}
+        <b data-samples>{whole.format(cols * rows)}</b>, because it only spends detail where
+        something happens. Video encoders work the same way.
+    </p>
+</ExhibitFrame>
