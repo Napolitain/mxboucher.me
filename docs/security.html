@@ -229,13 +229,22 @@
                             <tr>
                                 <td>The key check does not recognize passwords or API tokens</td>
                                 <td>A leaked credential in public history</td>
-                                <td>Turn on GitHub secret scanning</td>
+                                <td>
+                                    GitHub secret scanning and push protection are on; keep them on
+                                </td>
                                 <td>None recorded</td>
                             </tr>
                             <tr>
-                                <td>Deployment is not set up</td>
-                                <td>The Cloudflare token will need narrow rights</td>
-                                <td>Allow it only to publish Workers on this zone</td>
+                                <td>
+                                    Deployment runs by hand, from the owner's Cloudflare sign-in
+                                </td>
+                                <td>
+                                    That sign-in has more rights than publishing this site needs
+                                </td>
+                                <td>
+                                    For automatic deployment, use a token that can only publish
+                                    Workers on this zone
+                                </td>
                                 <td>D-021</td>
                             </tr>
                         </tbody>

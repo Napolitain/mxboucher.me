@@ -82,7 +82,7 @@
                                 "column": 5,
                                 "row": 1,
                                 "kind": "external",
-                                "detail": "Planned. Serves the files with the headers from public/_headers. Runs no code of ours."
+                                "detail": "Serves mxboucher.me: the files with the headers from public/_headers. Runs no code of ours."
                             }
                         ],
                         "groups": [
@@ -136,12 +136,12 @@
                             },
                             {
                                 "id": "deploy",
-                                "label": "Deploy (planned)",
+                                "label": "Deploy (by hand)",
                                 "steps": [
                                     {
                                         "from": "dist",
                                         "to": "worker",
-                                        "text": "wrangler deploy"
+                                        "text": "pnpm run deploy"
                                     }
                                 ]
                             }

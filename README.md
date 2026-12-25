@@ -1,8 +1,8 @@
 # mxboucher.me
 
-Maxime Boucher's portfolio: plain, fast pages with visuals that load only when they are needed.
+My portfolio, at [mxboucher.me](https://mxboucher.me): plain, fast pages with visuals that load only when they are needed.
 
-Built with [Astro](https://astro.build), Tailwind CSS and TypeScript, and made to be served as plain
+Built with [Astro](https://astro.build), Tailwind CSS and TypeScript, and served as plain
 files by a Cloudflare Worker. See [AGENTS.md](AGENTS.md) for the working policies and `docs/` for
 [decisions](docs/decisions.md), [design](docs/design/README.md), architecture and security.
 
@@ -19,6 +19,11 @@ pnpm dev                           # http://localhost:4321, updates while you ed
 
 The home page is [src/pages/index.astro](src/pages/index.astro) with the parts in `src/paper/`. `/lab`
 keeps earlier, richer versions, which search engines are told to skip.
+
+## Publish
+
+`pnpm run deploy` builds the site, checks it and publishes it to mxboucher.me. It needs a Cloudflare sign-in
+(`pnpm exec wrangler login`). Pushing to GitHub runs the checks but does not publish.
 
 ## Where things are
 
