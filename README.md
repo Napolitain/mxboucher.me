@@ -26,6 +26,7 @@ keeps earlier, richer versions, which search engines are told to skip.
 (`pnpm exec wrangler login`). Pushing to GitHub runs the checks but does not publish.
 
 `www.mxboucher.me` and plain http are sent to https://mxboucher.me by a second, tiny Worker in `redirect/`.
+It also sends plain http to https for codec-bench.mxboucher.me and realdetail.mxboucher.me.
 Publish it with `pnpm run deploy:redirect`, only after changing it.
 
 To add a project, write its Markdown file in `src/content/projects/` and give it a picture in

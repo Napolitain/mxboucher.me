@@ -1,6 +1,6 @@
 {
-    // A second Worker for the addresses that are not the main one. Secure visits to mxboucher.me
-    // never pass through it.
+    // A second Worker for www and for plain http, here and on the two project sites. Secure visits
+    // to those sites never pass through it.
     "name": "mxboucher-me-redirect",
     "main": "worker.ts",
     "compatibility_date": "2026-12-22",
@@ -9,5 +9,7 @@
     "routes": [
         { "pattern": "www.mxboucher.me", "custom_domain": true },
         { "pattern": "http://mxboucher.me/*", "zone_name": "mxboucher.me" },
+        { "pattern": "http://codec-bench.mxboucher.me/*", "zone_name": "mxboucher.me" },
+        { "pattern": "http://realdetail.mxboucher.me/*", "zone_name": "mxboucher.me" },
     ],
 }

@@ -1,6 +1,10 @@
-/** The same page at the one main address: https, and without www. */
-export function mainAddress(address: string): string {
-    const { pathname, search } = new URL(address);
+const main = 'mxboucher.me';
+const projects = new Set(['codec-bench.mxboucher.me', 'realdetail.mxboucher.me']);
+
+/** The same page over https. Projects keep their address, and everything else goes to the main one. */
+export function secureAddress(address: string): string {
+    const { hostname, pathname, search } = new URL(address);
+    const host = projects.has(hostname) ? hostname : main;
     // Joined as text on purpose: resolving a path such as //example.com would leave the site.
-    return `https://mxboucher.me${pathname}${search}`;
+    return `https://${host}${pathname}${search}`;
 }
