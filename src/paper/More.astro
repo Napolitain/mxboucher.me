@@ -1,0 +1,74 @@
+---
+import { person } from '../person';
+
+const jobs = [
+    { place: 'Samsung Research America', about: '2025 to now' },
+    { place: 'Samsung Research America', about: '2023 to 2024' },
+    { place: 'La Poste', about: 'backend, 2022' },
+    { place: 'CNRS', about: 'machine learning, 2022' },
+];
+const projects = [
+    {
+        name: 'Liquipedia Calendar',
+        url: 'https://github.com/Napolitain/liquipedia-calendar',
+        about: 'esports schedules in your calendar',
+    },
+    {
+        name: 'Snowball Run',
+        url: 'https://github.com/fds-napolitain/m2-temple-run',
+        about: 'a 3D game and its engine',
+    },
+    {
+        name: 'HDR Image Creator',
+        url: 'https://github.com/fds-napolitain/m2-image-hdr',
+        about: 'merges photos into one',
+    },
+    {
+        name: 'XR Virtual Piano',
+        url: 'https://github.com/fds-napolitain/m2-projet-ar',
+        about: 'piano lessons with hand tracking',
+    },
+];
+---
+
+<div class="more">
+    <section>
+        <h2>Experience</h2>
+        <ul>
+            {jobs.map(({ place, about }) => (
+                <li>
+                    {place} <span>{about}</span>
+                </li>
+            ))}
+        </ul>
+    </section>
+    <section>
+        <h2>More projects</h2>
+        <ul>
+            {projects.map(({ name, url, about }) => (
+                <li>
+                    <a href={url}>{name}</a> <span>{about}</span>
+                </li>
+            ))}
+        </ul>
+    </section>
+    <footer>
+        <h2>Contact</h2>
+        <ul>
+            <li>
+                <a href={`mailto:${person.email}`}>{person.email}</a>
+            </li>
+            <li>
+                <a href={person.github}>GitHub</a>
+            </li>
+            <li>
+                <a href={person.linkedin}>LinkedIn</a>
+            </li>
+            <li>
+                <button type="button" data-theme-toggle>
+                    Light / dark
+                </button>
+            </li>
+        </ul>
+    </footer>
+</div>

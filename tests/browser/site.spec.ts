@@ -3,9 +3,31 @@ import { expect, test } from '@playwright/test';
 test('says who, what and how to get in touch, and only that', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Maxime Boucher');
-    await expect(page.locator('footer a')).toHaveText(['Email', 'GitHub', 'LinkedIn']);
+    await expect(page.locator('footer a')).toHaveText([
+        'mxboucher@gmail.com',
+        'GitHub',
+        'LinkedIn',
+    ]);
     await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
     await expect(page.locator('.projects li')).toHaveCount(3);
+});
+
+test('every project links to its repository, and to its website if it has one', async ({
+    page,
+}) => {
+    await page.goto('/');
+    const links = page.locator('.projects li');
+    for (const [index, labels] of [
+        ['Website', 'GitHub'],
+        ['Website', 'GitHub'],
+        ['GitHub'],
+    ].entries()) {
+        await expect(links.nth(index).getByRole('link')).toHaveText(labels);
+        await expect(links.nth(index).getByRole('link').last()).toHaveAttribute(
+            'href',
+            /^https:\/\/github\.com\//,
+        );
+    }
 });
 
 test('shows the picture of the project that is pointed at or focused', async ({ page }) => {
@@ -13,11 +35,11 @@ test('shows the picture of the project that is pointed at or focused', async ({ 
     const pictures = page.locator('.projects figure');
     await expect(pictures.nth(0)).toBeVisible();
     await expect(pictures.nth(1)).toBeHidden();
-    await page.getByRole('link', { name: /codec-bench/ }).hover();
+    await page.getByRole('heading', { name: 'codec-bench' }).hover();
     await expect(pictures.nth(1)).toBeVisible();
     await expect(pictures.nth(0)).toBeHidden();
     await page.mouse.move(5, 5);
-    await page.getByRole('link', { name: /twoptimizer/ }).focus();
+    await page.getByRole('link', { name: 'GitHub repository of twoptimizer' }).focus();
     await expect(pictures.nth(2)).toBeVisible();
     await expect(pictures.nth(0)).toBeHidden();
 });
@@ -34,14 +56,12 @@ test('follows the system theme until the visitor chooses, then remembers', async
     expect(await background()).toBe(light);
 });
 
-test('fits on one screen without scrolling', async ({ page }) => {
+test('fits on one computer screen without scrolling', async ({ page }) => {
     const sizes = [
         [1920, 1080],
         [1440, 900],
         [1280, 680],
         [1024, 700],
-        [390, 844],
-        [390, 664],
     ] as const;
     for (const [width, height] of sizes) {
         await page.setViewportSize({ width, height });

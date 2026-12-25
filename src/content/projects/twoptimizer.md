@@ -1,11 +1,10 @@
 ---
 title: twoptimizer
 order: 3
-summary: Finds the best building layouts in Total War games.
+summary: Finds the highest-income building layouts in Total War games with constraint solvers.
 question: What should you build to earn the most?
 fields: [Optimization, Constraint solving, Python]
-links:
-    - { label: Get it on GitHub, url: 'https://github.com/Napolitain/twoptimizer' }
+github: https://github.com/Napolitain/twoptimizer
 ---
 
 Every Total War province has too many possible building layouts to try. twoptimizer turns four of the

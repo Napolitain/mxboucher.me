@@ -1,0 +1,19 @@
+---
+interface Props {
+    title: string;
+    github: string;
+    website?: string | undefined;
+}
+const { title, github, website } = Astro.props;
+---
+
+<span class="project-links">
+    {website && (
+        <a href={website} aria-label={`Website of ${title}`}>
+            Website
+        </a>
+    )}
+    <a href={github} aria-label={`GitHub repository of ${title}`}>
+        GitHub
+    </a>
+</span>

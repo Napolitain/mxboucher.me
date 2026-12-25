@@ -5,7 +5,8 @@ for something far simpler (D-019). They stay here and at `/lab`, to borrow from 
 
 ## 0. Paper (current)
 
-One screen without scrolling: words on the left, one large picture on the right. Pointing at a project, or
+One screen without scrolling on a computer: words on the left, one large picture on the right, and
+experience, more projects and contact below, because the first version felt almost too empty. Pointing at a project, or
 reaching it with the keyboard, shows its picture. On a phone each picture is a small preview.
 
 - One serif typeface, two weights, and plain sentences. No slogans, no third person (D-023).

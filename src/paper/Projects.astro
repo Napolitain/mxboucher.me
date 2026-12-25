@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import EncoderChart from './EncoderChart.astro';
+import ProjectLinks from './ProjectLinks.astro';
 import canon from '../assets/realdetail/canon-a70.webp';
 import pixel from '../assets/realdetail/pixel-3.webp';
 import printed from '../assets/realdetail/printed.webp';
@@ -23,12 +24,13 @@ const captions: Record<string, string> = {
 ---
 
 <ul class="projects">
-    {projects.map(({ id, data: { title, summary, links } }) => (
+    {projects.map(({ id, data: { title, summary, github, website } }) => (
         <li>
-            <a href={links[0]?.url}>
-                <strong>{title}</strong>
-                <span>{summary}</span>
-            </a>
+            <div class="project">
+                <h2>{title}</h2>
+                <ProjectLinks title={title} github={github} website={website} />
+                <p>{summary}</p>
+            </div>
             <figure>
                 {id === 'realdetail' && (
                     <div class="crops">

@@ -1,12 +1,11 @@
 ---
 title: realdetail
 order: 1
-summary: Measures how much detail a camera really records.
+summary: Photographs a printed chart to measure how much detail cameras and phones really record.
 question: Which camera really records more detail?
 fields: [Imaging, Signal processing, Python]
-links:
-    - { label: See the camera results, url: 'https://realdetail.mxboucher.me' }
-    - { label: Source, url: 'https://github.com/Napolitain/realdetail' }
+github: https://github.com/Napolitain/realdetail
+website: https://realdetail.mxboucher.me
 ---
 
 Sharpening makes a photo look more detailed than it is. realdetail photographs a printed chart that is
