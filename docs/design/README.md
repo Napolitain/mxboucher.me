@@ -1,23 +1,33 @@
 # Design directions
 
-Two looks are built and two are ideas. All built combinations are at `/lab`. The user decides after
-comparing them (D-019).
+The home page is the paper sheet. The other directions came first; the user found them too much and asked
+for something far simpler (D-019). They stay here and at `/lab`, to borrow from later.
 
-## Shared idea
+## 0. Paper (current)
 
-The site says "makes software fast", so it has to be fast itself, and each hero shows one way in
-which software gets fast:
+One screen without scrolling: words on the left, one large picture on the right. Pointing at a project, or
+reaching it with the keyboard, shows its picture. On a phone each picture is a small preview.
+
+- One serif typeface, two weights, and plain sentences. No slogans, no third person (D-023).
+- Almost no color of its own, so that the pictures of the projects carry it.
+- Light and dark follow the system, and a button switches them.
+- Each picture is real output of its project.
+
+| Light                 | Dark                 |
+| --------------------- | -------------------- |
+| ![](paper-light.webp) | ![](paper-dark.webp) |
+
+## Heroes of the earlier versions
 
 | Hero          | What it shows                                                                         | Drawn with                 |
 | ------------- | ------------------------------------------------------------------------------------- | -------------------------- |
 | Adaptive grid | Do less work: detail only where something happens, as in a video encoder              | Canvas 2D                  |
 | Live race     | Use a better algorithm: two ways to find touching dots, timed on the visitor's device | Canvas 2D and a worker     |
-| Trace flight  | Find where the time goes: a program recording as a landscape                          | WebGL 2, without a library |
+| Trace flight  | Find where the time goes: an invented program recording as a landscape                | WebGL 2, without a library |
 
-The numbers are real. The grid counts its own blocks, and the race measures both algorithms on the same
-dots and checks that they agree. The trace is invented, and is not presented as a real program.
+The screenshots show the first version, with a headline that has since been removed.
 
-## 1. Precision lab (built, default)
+## 1. Precision lab (built, set aside)
 
 A measuring instrument: cool paper, ruled lines, wide letters and one signal color, orange-red. It
 follows the visitor's light or dark setting.
@@ -26,7 +36,7 @@ follows the visitor's light or dark setting.
 | --------------------------------- | ----------------------------- | -------------------------------- |
 | ![](precision-adaptive-grid.webp) | ![](precision-live-race.webp) | ![](precision-trace-flight.webp) |
 
-## 2. Cinematic dark (built, alternative)
+## 2. Cinematic dark (built, set aside)
 
 The scene fills the screen and the words sit on it: tall, narrow letters, near-black, and one warm
 light. Projects alternate sides and get much more room. Always dark.
@@ -44,8 +54,3 @@ The most personality. Not built: it depends on the project visuals, which come f
 
 Scenes and interactions borrowed from strategy games. It suits twoptimizer and is memorable, but it is the
 least formal for hiring teams (D-017).
-
-## Adding a look
-
-Add it to `src/looks.ts`, and write `src/styles/NAME.css` with its colors and layout. Every hero then
-works in it, because exhibits read their colors from the look.

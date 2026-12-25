@@ -1,0 +1,301 @@
+@font-face {
+    font-family: 'Source Serif';
+    font-weight: 200 900;
+    font-display: swap;
+    src: url('../assets/fonts/source-serif-subset.woff2') format('woff2');
+}
+
+:root {
+    color-scheme: light dark;
+    --page: light-dark(#fdfdfc, #171716);
+    --ink: light-dark(#1c1c1a, #ecebe7);
+    --soft: light-dark(#5d5c57, #a5a39c);
+    --line: light-dark(#dddcd6, #393835);
+    --av1: light-dark(#b3261e, #ff8a7a);
+    --h265: light-dark(#1f5fa8, #7fb5f0);
+    --h264: light-dark(#6b6a64, #aaa89f);
+}
+:root[data-theme='light'] {
+    color-scheme: light;
+}
+:root[data-theme='dark'] {
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+body {
+    background: var(--page);
+    color: var(--ink);
+    font:
+        1.1875rem/1.5 'Source Serif',
+        Georgia,
+        serif;
+    -webkit-text-size-adjust: 100%;
+}
+a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+}
+a:hover {
+    text-decoration-thickness: 2px;
+}
+:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+}
+ul {
+    padding: 0;
+    list-style: none;
+}
+img,
+svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+h1 {
+    font-size: 2.125rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+}
+
+.sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    max-width: 34rem;
+    min-height: 100svh;
+    margin: auto;
+    padding: 1.25rem;
+}
+.sheet header p {
+    margin-top: 0.75rem;
+    text-wrap: pretty;
+}
+.sheet footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.125rem;
+    margin-top: auto;
+}
+.sheet footer > * {
+    padding: 0.5rem 0;
+}
+button {
+    border: 0;
+    background: none;
+    color: var(--soft);
+    font: inherit;
+    cursor: pointer;
+}
+button:hover {
+    color: var(--ink);
+}
+
+.projects li {
+    display: grid;
+    grid-template-columns: 1fr 5rem;
+    gap: 1rem;
+    align-items: center;
+    border-top: 1px solid var(--line);
+}
+.projects li:last-child {
+    border-bottom: 1px solid var(--line);
+}
+.projects a {
+    display: block;
+    padding: 1rem 0;
+    text-decoration: none;
+}
+.projects strong {
+    display: block;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+}
+.projects a:hover strong {
+    text-decoration-color: currentcolor;
+}
+.projects a span {
+    color: var(--soft);
+}
+
+/* On a phone, each picture is a small preview beside its project. */
+.projects figure {
+    height: 5rem;
+    overflow: hidden;
+}
+.projects figure > :is(img, svg) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right top;
+}
+.projects figcaption,
+.crops span {
+    display: none;
+}
+.crops {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    height: 100%;
+}
+.crops img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.crops div {
+    min-height: 0;
+}
+
+.grid {
+    stroke: var(--line);
+}
+.curve {
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+.curve circle {
+    fill: currentcolor;
+    stroke: var(--page);
+    stroke-width: 2;
+}
+.curve-0 {
+    color: var(--av1);
+}
+.curve-1 {
+    color: var(--h265);
+}
+.curve-2 {
+    color: var(--h264);
+}
+svg text {
+    fill: var(--soft);
+    font-size: 17px;
+}
+.key {
+    stroke: currentcolor;
+    stroke-width: 3;
+}
+.key text {
+    fill: var(--ink);
+    stroke: none;
+    font-size: 20px;
+}
+
+/* Too small to read there: only the lines remain. */
+@media (width < 60rem) {
+    .projects svg :is(text, .grid, .key, circle) {
+        display: none;
+    }
+    .projects .curve {
+        stroke-width: 14;
+    }
+}
+
+/* With room, the page is one screen: words on the left, one large picture on the right. */
+@media (width >= 60rem) and (height >= 34rem) {
+    .sheet {
+        position: relative;
+        justify-content: center;
+        gap: 2.5rem;
+        max-width: 84rem;
+        padding: 3rem 57% 3rem 4rem;
+    }
+    .sheet footer {
+        gap: 0 1.5rem;
+        margin-top: 0;
+    }
+    .projects li {
+        display: block;
+    }
+    .projects figure {
+        position: absolute;
+        inset: 3rem 4rem 3rem 47%;
+        display: grid;
+        grid-template-rows: auto auto;
+        align-content: center;
+        height: auto;
+        overflow: visible;
+        visibility: hidden;
+        opacity: 0;
+    }
+    /* The first picture shows until another project is pointed at or focused. */
+    .projects:not(:has(li:is(:hover, :focus-within))) li:first-child figure,
+    .projects li:is(:hover, :focus-within) figure {
+        visibility: visible;
+        opacity: 1;
+    }
+    .projects:has(li:hover) li:focus-within:not(:hover) figure {
+        visibility: hidden;
+        opacity: 0;
+    }
+    .projects figure > :is(img, svg) {
+        height: auto;
+        max-height: calc(100svh - 10rem);
+        object-fit: contain;
+        object-position: left;
+    }
+    .projects figcaption {
+        display: block;
+        margin-top: 1rem;
+        color: var(--soft);
+    }
+    .crops {
+        gap: 1rem;
+        height: auto;
+    }
+    .crops img {
+        height: auto;
+        max-height: calc(50svh - 8rem);
+    }
+    .crops span {
+        display: block;
+        margin-top: 0.25rem;
+    }
+}
+@media (60rem <= width < 78rem) and (height >= 34rem) {
+    .sheet {
+        gap: 1.5rem;
+        padding: 1.5rem 54% 1.5rem 2.5rem;
+    }
+    .projects figure {
+        inset: 1.5rem 2.5rem 1.5rem 50%;
+    }
+    .projects a {
+        padding: 0.75rem 0;
+    }
+}
+@media (width >= 60rem) and (height >= 34rem) and (prefers-reduced-motion: no-preference) {
+    .projects figure {
+        transition: opacity 0.2s;
+    }
+}
+
+.text {
+    max-width: 34rem;
+    margin: auto;
+    padding: 4rem 1.25rem;
+}
+.text :is(p, section) {
+    margin-top: 1.5rem;
+}
+.text h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+.text li a {
+    display: inline-block;
+    padding: 0.4rem 0;
+}

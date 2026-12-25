@@ -21,13 +21,10 @@ const Scene = scenes[hero];
     <div class="hero-text">
         <div class="hero-words">
             <h1>
-                <span data-quiet>
-                    <span class="whitespace-nowrap">{person.name}</span> makes software fast.
-                </span>
+                <span data-quiet>{person.name}</span>
             </h1>
             <p class="hero-lead" data-quiet>
-                {person.role} working across backend, infrastructure, video compression, AI and
-                graphics.
+                {person.role}. {person.work}
             </p>
             <p class="hero-actions" data-quiet>
                 <a class="button" href={`mailto:${person.email}`}>

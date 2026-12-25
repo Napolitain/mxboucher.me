@@ -7,6 +7,7 @@ const projects = defineCollection({
     schema: z.strictObject({
         title: z.string(),
         order: z.number().int(),
+        summary: z.string().max(60),
         question: z.string().max(90),
         fields: z.array(z.string()).min(1).max(4),
         links: z

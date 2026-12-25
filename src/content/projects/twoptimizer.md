@@ -1,6 +1,7 @@
 ---
 title: twoptimizer
 order: 3
+summary: Finds the best building layouts in Total War games.
 question: What should you build to earn the most?
 fields: [Optimization, Constraint solving, Python]
 links:

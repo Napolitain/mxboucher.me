@@ -1,6 +1,25 @@
 ---
-import Home from '../blocks/Home.astro';
-import { chosen } from '../looks';
+import Paper from '../paper/Paper.astro';
+import Projects from '../paper/Projects.astro';
+import { person } from '../person';
 ---
 
-<Home look={chosen.look} hero={chosen.hero} />
+<Paper title={person.name}>
+    <main class="sheet">
+        <header>
+            <h1>{person.name}</h1>
+            <p>
+                {person.role} at {person.employer}. {person.work}
+            </p>
+        </header>
+        <Projects />
+        <footer>
+            <a href={`mailto:${person.email}`}>Email</a>
+            <a href={person.github}>GitHub</a>
+            <a href={person.linkedin}>LinkedIn</a>
+            <button type="button" data-theme-toggle>
+                Light / dark
+            </button>
+        </footer>
+    </main>
+</Paper>

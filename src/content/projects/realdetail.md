@@ -1,6 +1,7 @@
 ---
 title: realdetail
 order: 1
+summary: Measures how much detail a camera really records.
 question: Which camera really records more detail?
 fields: [Imaging, Signal processing, Python]
 links:

@@ -1,4 +1,4 @@
-/** The looks and heroes to choose from. Visitors see the first of each; /lab shows all of them. */
+/** Earlier, richer versions of the home page. Only /lab shows them; the home page is src/paper. */
 export const looks = {
     precision: {
         title: 'Precision lab',
@@ -27,5 +27,3 @@ export const heroes = {
 
 export type Look = keyof typeof looks;
 export type HeroName = keyof typeof heroes;
-
-export const chosen: { look: Look; hero: HeroName } = { look: 'precision', hero: 'adaptive-grid' };

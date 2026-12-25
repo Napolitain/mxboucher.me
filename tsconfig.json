@@ -9,6 +9,14 @@
         "erasableSyntaxOnly": true,
         "noEmit": true
     },
-    "include": [".astro/types.d.ts", "src", "tests", "tools", "*.config.ts", "*.config.js"],
+    "include": [
+        ".astro/types.d.ts",
+        "src",
+        "tests",
+        "tools",
+        "public/*.js",
+        "*.config.ts",
+        "*.config.js"
+    ],
     "exclude": ["dist"]
 }

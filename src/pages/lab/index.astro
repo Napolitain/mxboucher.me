@@ -1,38 +1,25 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { chosen, heroes, looks } from '../../looks';
+import { heroes, looks } from '../../looks';
+import Paper from '../../paper/Paper.astro';
 ---
 
-<Base title="Lab" description="Every look and hero of this site, to compare." indexed={false}>
-    <main id="main" class="lab">
-        <h1>Lab</h1>
+<Paper title="Earlier versions" indexed={false}>
+    <main class="text">
+        <h1>Earlier versions</h1>
         <p>
-            Two looks and three heroes, in every combination. Each link opens the whole home page.
+            Two looks with three animations each. The <a href="/">current page</a> is simpler.
         </p>
-        {Object.entries(looks).map(([look, { title, idea }]) => (
+        {Object.entries(looks).map(([look, { title }]) => (
             <section>
                 <h2>{title}</h2>
-                <p>{idea}</p>
                 <ul>
                     {Object.entries(heroes).map(([hero, option]) => (
                         <li>
-                            <a
-                                class="text-link"
-                                href={`/lab/${look}/${hero}/`}
-                                aria-label={`${option.title} in ${title}`}
-                            >
-                                {option.title}
-                            </a>
-                            <span>
-                                {option.idea}
-                                {look === chosen.look &&
-                                    hero === chosen.hero &&
-                                    ' Now on the home page.'}
-                            </span>
+                            <a href={`/lab/${look}/${hero}/`}>{option.title}</a>
                         </li>
                     ))}
                 </ul>
             </section>
         ))}
     </main>
-</Base>
+</Paper>

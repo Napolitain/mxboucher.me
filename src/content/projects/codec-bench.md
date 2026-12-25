@@ -1,6 +1,7 @@
 ---
 title: codec-bench
 order: 2
+summary: Compares video encoders by quality, bitrate and speed.
 question: Which video encoder gives the most quality per bit?
 fields: [Video compression, Benchmarking, Python]
 links:

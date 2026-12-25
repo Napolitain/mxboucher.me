@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import EncoderChart from './EncoderChart.astro';
+import canon from '../assets/realdetail/canon-a70.webp';
+import pixel from '../assets/realdetail/pixel-3.webp';
+import printed from '../assets/realdetail/printed.webp';
+import sony from '../assets/realdetail/sony-a7r5.webp';
+import terminal from '../assets/twoptimizer.webp';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const crops = [
+    { image: printed, name: 'Printed chart' },
+    { image: sony, name: 'Sony A7R V' },
+    { image: pixel, name: 'Google Pixel 3' },
+    { image: canon, name: 'Canon A70' },
+];
+const captions: Record<string, string> = {
+    realdetail: 'The same few centimeters of a printed chart, photographed by three cameras.',
+    'codec-bench': 'Quality (VMAF) by bitrate for one test clip. Higher is better.',
+    twoptimizer: 'The terminal app, with a province solved to the proven best income.',
+};
+---
+
+<ul class="projects">
+    {projects.map(({ id, data: { title, summary, links } }) => (
+        <li>
+            <a href={links[0]?.url}>
+                <strong>{title}</strong>
+                <span>{summary}</span>
+            </a>
+            <figure>
+                {id === 'realdetail' && (
+                    <div class="crops">
+                        {crops.map(({ image, name }) => (
+                            <div>
+                                <Image src={image} alt="" loading="eager" />
+                                <span>{name}</span>
+                            </div>
+                        ))}
+                    </div>
+                )}
+                {id === 'codec-bench' && <EncoderChart />}
+                {id === 'twoptimizer' && <Image src={terminal} alt="" loading="lazy" />}
+                <figcaption>{captions[id]}</figcaption>
+            </figure>
+        </li>
+    ))}
+</ul>

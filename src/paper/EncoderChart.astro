@@ -1,0 +1,54 @@
+---
+import data from './encoders.json';
+
+const width = 620;
+const height = 560;
+const edge = { left: 44, right: 20, top: 24, bottom: 52 };
+const x = (rate: number) => edge.left + (rate / 17) * (width - edge.left - edge.right);
+const y = (quality: number) =>
+    edge.top + ((100 - quality) / 42) * (height - edge.top - edge.bottom);
+const curves = data.curves.map(({ name, points }) => {
+    const places = points.map(([rate = 0, quality = 0]) => [x(rate), y(quality)] as const);
+    return { name, places, line: places.map((place) => place.map(Math.round).join(' ')).join('L') };
+});
+const keyTop = (index: number) => y(68 - index * 3);
+---
+
+<svg
+    viewBox={`0 0 ${width} ${height}`}
+    role="img"
+    aria-label="Quality against bitrate for three encoders. AV1 gives the most quality at every bitrate shown, then H.265, then H.264."
+>
+    {[60, 70, 80, 90, 100].map((quality) => (
+        <>
+            <path class="grid" d={`M${edge.left} ${y(quality)}H${width - edge.right}`} />
+            <text x={edge.left - 10} y={y(quality) + 5} text-anchor="end">
+                {quality}
+            </text>
+        </>
+    ))}
+    {[0, 5, 10].map((rate) => (
+        <text x={x(rate)} y={height - 22} text-anchor="middle">
+            {rate}
+        </text>
+    ))}
+    <text x={x(15)} y={height - 22} text-anchor="middle">
+        15 Mbit/s
+    </text>
+    {curves.map(({ places, line }, index) => (
+        <g class={`curve curve-${index}`}>
+            <path d={`M${line}`} />
+            {places.map(([left, top]) => (
+                <circle cx={left} cy={top} r="4.5" />
+            ))}
+        </g>
+    ))}
+    {curves.map(({ name }, index) => (
+        <g class={`key curve-${index}`}>
+            <path d={`M${x(11)} ${keyTop(index)}h34`} />
+            <text x={x(11) + 46} y={keyTop(index) + 6}>
+                {name}
+            </text>
+        </g>
+    ))}
+</svg>

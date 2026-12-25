@@ -17,17 +17,18 @@ prek install                       # pre-commit and pre-push hooks
 pnpm dev                           # http://localhost:4321, updates while you edit
 ```
 
-`/lab` shows every look and hero. To change what visitors see, edit `chosen` in
-[src/looks.ts](src/looks.ts).
+The home page is [src/pages/index.astro](src/pages/index.astro) with the parts in `src/paper/`. `/lab`
+keeps earlier, richer versions, which search engines are told to skip.
 
 ## Where things are
 
 ```text
-src/blocks/      parts of the home page; Home.astro puts them in order
+src/paper/       the home page: one sheet, its styles and its pictures
+src/blocks/      parts of the earlier versions in /lab
 src/content/     one Markdown file per project
 src/exhibits/    visuals, each with its own code and a static fallback
 src/lib/         logic without a page: tested on its own
-src/styles/      shared styles, and one file per look
+src/styles/      styles of the earlier versions
 tools/           checks of the finished site
 ```
 
@@ -46,7 +47,10 @@ pnpm lighthouse                    # median of three runs as a phone; add a path
 - TypeScript stays on 6 while `@astrojs/check` requires it.
 - New package versions wait three days, and dependencies may not run install scripts.
 
-The font is [Archivo](https://github.com/Omnibus-Type/Archivo), reduced to the characters used here.
-Its license is in [src/assets/fonts/OFL.txt](src/assets/fonts/OFL.txt). A character outside that set
-shows in the system font: make a new subset from the `@fontsource-variable/archivo` package if you
-need one.
+The fonts are [Source Serif 4](https://github.com/adobe-fonts/source-serif) and, in `/lab`,
+[Archivo](https://github.com/Omnibus-Type/Archivo), reduced to the characters used here. Their licenses
+are in `src/assets/fonts/`. A character outside that set shows in another font: make a new subset from
+the `@fontsource-variable` packages if you need one.
+
+The camera pictures come from the public realdetail site, and the encoder curves from a published
+codec-bench run, named in [encoders.json](src/paper/encoders.json).

@@ -12,6 +12,7 @@ These rules override every feature request in this repository:
 - Never copy resume files. Rewrite facts by hand.
 - Describe work for employers in general wording. The user approves this text before it goes online.
 - Do not weaken `tools/privacy.ts`. Remove metadata from pictures and videos.
+- Write plain sentences: no slogans, few headlines, and never the third person about the owner.
 - Every number on the site must be measured or come from a published result. Say what it means.
 
 ## Working Policy
@@ -180,7 +181,7 @@ invoking `pnpm test:browser` or `pnpm lighthouse` directly: both test `dist/`.
 Keep reusable logic in `src/lib/`, unit/property tests in `tests/unit/` and browser scenarios in
 `tests/browser/`. Preserve strict types, accessibility checks, complexity limits (10 cyclomatic, 15
 cognitive) and the 80% per-metric coverage gates. Unit coverage does not establish UI correctness;
-look at changed pages in both looks, on a desktop and a phone size.
+look at changed pages in light and dark, on a desktop and a phone size. The home page fits on one screen.
 
 ## Exhibits
 
