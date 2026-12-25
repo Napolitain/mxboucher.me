@@ -1,12 +1,16 @@
 ---
 title: realdetail
 order: 1
-summary: Photographs a printed chart to measure how much detail cameras and phones really record.
+summary: camera tests
 question: Which camera really records more detail?
-fields: [Imaging, Signal processing, Python]
+fields: [Python, Signal processing, Imaging]
 github: https://github.com/Napolitain/realdetail
 website: https://realdetail.mxboucher.me
 ---
 
-Sharpening makes a photo look more detailed than it is. realdetail photographs a printed chart that is
-known down to every dot, so it can tell the detail a camera recorded from the detail it made up.
+Sharpening makes a photo look more detailed than it is. I wanted to know what cameras and phones really
+record, so I print a chart that is known down to every dot, photograph it, and compare the two.
+
+The program finds the chart in the photo and measures the finest detail that was really printed.
+Sharpening does not raise that number, and noise lowers it. It also measures halos, grain, distortion and
+false colors, and builds the website with the results.

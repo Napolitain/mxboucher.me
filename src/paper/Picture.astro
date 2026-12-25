@@ -1,0 +1,55 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import EncoderChart from './EncoderChart.astro';
+import calendar from '../assets/liquipedia-calendar.webp';
+import canon from '../assets/realdetail/canon-a70.webp';
+import pixel from '../assets/realdetail/pixel-3.webp';
+import printed from '../assets/realdetail/printed.webp';
+import sony from '../assets/realdetail/sony-a7r5.webp';
+import game from '../assets/snowball-run.webp';
+import terminal from '../assets/twoptimizer.webp';
+import piano from '../assets/virtual-piano.webp';
+
+interface Props {
+    project: string;
+}
+const { project } = Astro.props;
+const crops = [
+    { image: printed, name: 'Printed chart' },
+    { image: sony, name: 'Sony A7R V' },
+    { image: pixel, name: 'Google Pixel 3' },
+    { image: canon, name: 'Canon A70' },
+];
+const pictures: Record<string, { image?: ImageMetadata; caption: string }> = {
+    realdetail: {
+        caption: 'The same few centimeters of the chart, photographed by three cameras.',
+    },
+    'codec-bench': { caption: 'Quality (VMAF) by bitrate for one test clip. Higher is better.' },
+    twoptimizer: { image: terminal, caption: 'A province solved to the proven best income.' },
+    'liquipedia-calendar': {
+        image: calendar,
+        caption: 'Two StarCraft II matches in Apple Calendar.',
+    },
+    'snowball-run': { image: game, caption: 'The snowman, the obstacles and the score.' },
+    'virtual-piano': { image: piano, caption: 'Playing in C major: the other keys are grey.' },
+};
+const picture = pictures[project];
+if (!picture) throw new Error(`${project} has no picture in Picture.astro`);
+---
+
+<figure>
+    {project === 'realdetail' && (
+        <div class="crops">
+            {crops.map(({ image, name }) => (
+                <div>
+                    <Image src={image} alt="" loading="eager" fetchpriority="low" />
+                    <span>{name}</span>
+                </div>
+            ))}
+        </div>
+    )}
+    {project === 'codec-bench' && <EncoderChart />}
+    {picture.image && <Image src={picture.image} alt="" loading="eager" fetchpriority="low" />}
+    <figcaption>{picture.caption}</figcaption>
+</figure>

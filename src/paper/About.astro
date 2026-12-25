@@ -1,0 +1,40 @@
+---
+const jobs = [
+    { place: 'Samsung Research America', role: 'Senior software engineer', years: '2025 to now' },
+    { place: 'Samsung Research America', role: 'Software engineer', years: '2023 to 2024' },
+    { place: 'La Poste', role: 'Backend', years: '2022' },
+    { place: 'CNRS', role: 'Machine learning', years: '2022' },
+];
+const skills = [
+    { name: 'Languages', list: 'Go, C++, Java, Python, TypeScript, Rust, SQL' },
+    { name: 'Backend', list: 'gRPC, REST, Temporal, Spring Boot, Kafka, PostgreSQL, Redis' },
+    { name: 'Cloud', list: 'AWS, GCP, Azure, Kubernetes, Terraform, Docker' },
+    { name: 'Performance', list: 'Profiling, eBPF, Perfetto, multithreading, compression' },
+];
+---
+
+<div class="about">
+    <section>
+        <h2>Experience</h2>
+        <ul>
+            {jobs.map(({ place, role, years }) => (
+                <li>
+                    {place}
+                    <span>
+                        {role}, {years}
+                    </span>
+                </li>
+            ))}
+        </ul>
+    </section>
+    <section>
+        <h2>What I use</h2>
+        <ul>
+            {skills.map(({ name, list }) => (
+                <li>
+                    {name} <span>{list}</span>
+                </li>
+            ))}
+        </ul>
+    </section>
+</div>

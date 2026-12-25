@@ -1,5 +1,14 @@
 import { expect, test } from '@playwright/test';
 
+const names = [
+    'realdetail',
+    'codec-bench',
+    'twoptimizer',
+    'Liquipedia Calendar',
+    'Snowball Run',
+    'Virtual Piano',
+];
+
 test('says who, what and how to get in touch, and only that', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Maxime Boucher');
@@ -9,39 +18,72 @@ test('says who, what and how to get in touch, and only that', async ({ page }) =
         'LinkedIn',
     ]);
     await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
-    await expect(page.locator('.projects li')).toHaveCount(3);
+    await expect(page.locator('.projects strong')).toHaveText(names);
 });
 
 test('every project links to its repository, and to its website if it has one', async ({
     page,
 }) => {
     await page.goto('/');
-    const links = page.locator('.projects li');
-    for (const [index, labels] of [
-        ['Website', 'GitHub'],
-        ['Website', 'GitHub'],
-        ['GitHub'],
-    ].entries()) {
-        await expect(links.nth(index).getByRole('link')).toHaveText(labels);
-        await expect(links.nth(index).getByRole('link').last()).toHaveAttribute(
-            'href',
-            /^https:\/\/github\.com\//,
-        );
+    for (const name of names) {
+        const repository = page.getByRole('link', { name: `GitHub repository of ${name}` });
+        await expect(repository).toBeVisible();
+        await expect(repository).toHaveAttribute('href', /^https:\/\/github\.com\//);
     }
+    await expect(page.getByRole('link', { name: 'Website of' })).toHaveCount(2);
 });
 
-test('shows the picture of the project that is pointed at or focused', async ({ page }) => {
+test('pointing at a project shows it, and leaving brings the experience back', async ({ page }) => {
     await page.goto('/');
-    const pictures = page.locator('.projects figure');
-    await expect(pictures.nth(0)).toBeVisible();
-    await expect(pictures.nth(1)).toBeHidden();
-    await page.getByRole('heading', { name: 'codec-bench' }).hover();
-    await expect(pictures.nth(1)).toBeVisible();
-    await expect(pictures.nth(0)).toBeHidden();
+    const about = page.locator('.about');
+    const panels = page.locator('.panel');
+    const before = await page.locator('.projects').boundingBox();
+    await expect(about).toBeVisible();
+    for (const index of names.keys()) {
+        await page.locator('.projects summary').nth(index).hover();
+        await expect(panels.nth(index)).toBeVisible();
+        await expect(panels.filter({ visible: true })).toHaveCount(1);
+        await expect(about).toBeHidden();
+    }
+    expect(await page.locator('.projects').boundingBox()).toEqual(before);
     await page.mouse.move(5, 5);
-    await page.getByRole('link', { name: 'GitHub repository of twoptimizer' }).focus();
-    await expect(pictures.nth(2)).toBeVisible();
-    await expect(pictures.nth(0)).toBeHidden();
+    await expect(about).toBeVisible();
+    await expect(panels.filter({ visible: true })).toHaveCount(0);
+});
+
+test('a click or the Enter key keeps one project open', async ({ page }) => {
+    await page.goto('/');
+    const panels = page.locator('.panel');
+    await page.locator('.projects summary').nth(1).click();
+    await page.mouse.move(5, 5);
+    await expect(panels.nth(1)).toBeVisible();
+    await page.locator('.projects summary').nth(3).hover();
+    await expect(panels.nth(3)).toBeVisible();
+    await expect(panels.nth(1)).toBeHidden();
+    await page.mouse.move(5, 5);
+    await expect(panels.nth(1)).toBeVisible();
+    await page.locator('.projects summary').nth(2).press('Enter');
+    await expect(panels.nth(2)).toBeVisible();
+    await expect(panels.nth(1)).toBeHidden();
+    await page.locator('.projects summary').nth(2).press('Enter');
+    await expect(page.locator('.about')).toBeVisible();
+});
+
+test('on a phone, a tap opens a project below its name', async ({ browser }) => {
+    const context = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+        hasTouch: true,
+        isMobile: true,
+    });
+    const page = await context.newPage();
+    await page.goto('/');
+    await page.locator('.projects summary').nth(1).tap();
+    const name = await page.locator('.projects summary').nth(1).boundingBox();
+    const panel = await page.locator('.panel').nth(1).boundingBox();
+    const next = await page.locator('.projects summary').nth(2).boundingBox();
+    expect(panel?.y).toBeGreaterThan(name?.y ?? Infinity);
+    expect(next?.y).toBeGreaterThan(panel?.y ?? Infinity);
+    await context.close();
 });
 
 test('follows the system theme until the visitor chooses, then remembers', async ({ page }) => {
@@ -66,25 +108,31 @@ test('fits on one computer screen without scrolling', async ({ page }) => {
     for (const [width, height] of sizes) {
         await page.setViewportSize({ width, height });
         await page.goto('/');
-        const extra = await page.evaluate(
-            () => document.documentElement.scrollHeight - innerHeight,
-        );
-        expect(extra, `${width} by ${height}`).toBeLessThanOrEqual(0);
+        // Hidden overflow counts too: every text must fit in the space beside the list.
+        for (const index of names.keys()) {
+            await page.locator('.projects summary').nth(index).hover();
+            const extra = await page.evaluate((shown) => {
+                const panel = document.querySelectorAll('.panel')[shown];
+                const page = document.documentElement;
+                if (!panel) return Infinity;
+                return Math.max(
+                    page.scrollHeight - innerHeight,
+                    panel.scrollHeight - panel.clientHeight,
+                );
+            }, index);
+            expect(extra, `${names[index]} at ${width} by ${height}`).toBeLessThanOrEqual(0);
+        }
     }
 });
 
 test('works without scripts', async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
-    const pictures = [
-        ['/', '.crops'],
-        ['/lab/precision/adaptive-grid/', '.adaptive-grid-still'],
-    ] as const;
-    for (const [path, picture] of pictures) {
-        await page.goto(path);
-        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-        await expect(page.locator(picture)).toBeVisible();
-    }
+    await page.goto('/');
+    await page.locator('.projects summary').first().click();
+    await expect(page.locator('.crops')).toBeVisible();
+    await page.goto('/lab/precision/adaptive-grid/');
+    await expect(page.locator('.adaptive-grid-still')).toBeVisible();
     await context.close();
 });
 

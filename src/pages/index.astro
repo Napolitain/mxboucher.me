@@ -1,5 +1,5 @@
 ---
-import More from '../paper/More.astro';
+import About from '../paper/About.astro';
 import Paper from '../paper/Paper.astro';
 import Projects from '../paper/Projects.astro';
 import { person } from '../person';
@@ -7,15 +7,26 @@ import { person } from '../person';
 
 <Paper title={person.name}>
     <main class="sheet">
-        <div class="top">
-            <header>
-                <h1>{person.name}</h1>
-                <p>
-                    {person.role} at {person.employer}. {person.work}
-                </p>
-            </header>
+        <header>
+            <h1>{person.name}</h1>
+            <p>
+                {person.role} at {person.employer}. {person.work}
+            </p>
+        </header>
+        <section class="work">
+            <h2>
+                Projects <span class="hint"></span>
+            </h2>
             <Projects />
-        </div>
-        <More />
+        </section>
+        <About />
+        <footer>
+            <a href={`mailto:${person.email}`}>{person.email}</a>
+            <a href={person.github}>GitHub</a>
+            <a href={person.linkedin}>LinkedIn</a>
+            <button type="button" data-theme-toggle>
+                Light / dark
+            </button>
+        </footer>
     </main>
 </Paper>

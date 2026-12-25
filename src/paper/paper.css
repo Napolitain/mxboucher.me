@@ -11,6 +11,7 @@
     --ink: light-dark(#1c1c1a, #ecebe7);
     --soft: light-dark(#5d5c57, #a5a39c);
     --line: light-dark(#dddcd6, #393835);
+    --tint: light-dark(#f1f0ea, #252523);
     --av1: light-dark(#b3261e, #ff8a7a);
     --h265: light-dark(#1f5fa8, #7fb5f0);
     --h264: light-dark(#6b6a64, #aaa89f);
@@ -77,11 +78,6 @@ h1 {
     margin-top: 0.75rem;
     text-wrap: pretty;
 }
-.top {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
 h2 {
     font-size: inherit;
     font-weight: 600;
@@ -98,73 +94,95 @@ button:hover {
     color: var(--ink);
 }
 
+.sheet footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.125rem;
+}
+.hint {
+    color: var(--soft);
+    font-weight: 400;
+}
+.hint::after {
+    content: 'Tap one to see more.';
+}
+
+/* The name and the links share one row. The links stay outside the summary, which is a button. */
+.projects {
+    margin-top: 0.5rem;
+}
 .projects li {
     display: grid;
-    grid-template-columns: 1fr 5rem;
-    gap: 1rem;
-    align-items: center;
     border-top: 1px solid var(--line);
 }
 .projects li:last-child {
     border-bottom: 1px solid var(--line);
 }
-.project {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1rem;
-    align-items: baseline;
-    padding: 0.8rem 0;
+.projects li > * {
+    grid-area: 1 / 1;
+}
+.projects summary {
+    padding: 0.6rem 9rem 0.6rem 0;
+    cursor: pointer;
+    list-style: none;
+}
+.projects summary::-webkit-details-marker {
+    display: none;
+}
+.projects strong {
+    font-weight: 600;
+}
+.projects summary span,
+.about span,
+figcaption,
+.fields {
+    color: var(--soft);
 }
 .project-links {
     display: flex;
-    gap: 1rem;
+    gap: 0.9rem;
+    align-self: start;
+    justify-self: end;
+    padding: 0.6rem 0;
 }
-.project p,
-.more span {
-    color: var(--soft);
-}
-.project p {
-    width: 100%;
-    line-height: 1.4;
-}
-
-.more {
+.panel {
     display: grid;
-    gap: 1.5rem;
-    font-size: 1.0625rem;
+    gap: 1rem;
+    padding: 0.5rem 0 1.5rem;
 }
-.more li {
-    padding: 0.15rem 0;
+.story {
+    line-height: 1.45;
 }
-
-/* On a phone, each picture is a small preview beside its project. */
-.projects figure {
-    height: 5rem;
-    overflow: hidden;
+.story p + p {
+    margin-top: 0.6em;
 }
-.projects figure > :is(img, svg) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: right top;
-}
-.projects figcaption,
-.crops span {
-    display: none;
+figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
 }
 .crops {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 2px;
-    height: 100%;
+    gap: 0.5rem 0.75rem;
 }
 .crops img {
     width: 100%;
-    height: 100%;
     object-fit: cover;
 }
-.crops div {
-    min-height: 0;
+.crops span {
+    font-size: 0.9375rem;
+}
+
+.about {
+    display: grid;
+    gap: 1.5rem;
+}
+.about li {
+    margin-top: 0.4rem;
+}
+.about li span {
+    display: block;
+    line-height: 1.35;
 }
 
 .grid {
@@ -204,111 +222,87 @@ svg text {
     font-size: 20px;
 }
 
-/* Too small to read there: only the lines remain. */
 @media (width < 60rem) {
-    .project-links {
-        order: 1;
-        width: 100%;
-        margin-top: 0.25rem;
-    }
-    .projects svg :is(text, .grid, .key, circle) {
-        display: none;
-    }
-    .projects .curve {
-        stroke-width: 14;
+    .projects summary span {
+        display: block;
+        line-height: 1.35;
     }
 }
 
-/* With room, the page is one screen: words on the left, one large picture on the right. */
+/* With room, the page is one screen: words on the left, and on the right either the experience or a project. */
 @media (width >= 60rem) and (height >= 34rem) {
     .sheet {
-        justify-content: center;
-        gap: clamp(1.25rem, 4.5svh, 3rem);
-        max-width: 86rem;
-        padding: 1.25rem clamp(2.5rem, 4.5vw, 4rem);
-    }
-    .top {
         position: relative;
         justify-content: center;
-        gap: clamp(1rem, 3svh, 2rem);
-        min-height: min(62svh, 40rem);
-        padding-right: 56%;
+        gap: clamp(1.25rem, 4svh, 2.5rem);
+        max-width: 86rem;
+        /* 54% of the sheet: a plain percentage would follow the window, which can be wider. */
+        padding: 1.25rem min(54%, 46.5rem) 1.25rem clamp(2.5rem, 4.5vw, 4rem);
     }
-    .project {
-        justify-content: space-between;
-        padding: clamp(0.5rem, 1.8svh, 1.1rem) 0;
+    .about,
+    .panel {
+        position: absolute;
+        inset: 1.25rem clamp(2.5rem, 4.5vw, 4rem) 1.25rem 46%;
+        align-content: center;
+        /* The padding joins the panel to the list, so that the pointer can cross without losing it. */
+        padding: 0 0 0 clamp(2rem, 4vw, 4rem);
+    }
+    .about {
+        gap: 2.5rem;
+    }
+    .panel {
+        gap: 1.25rem;
     }
     .projects li {
-        display: block;
+        margin: 0 -0.75rem;
+        padding: 0 0.75rem;
     }
-    .projects figure {
-        position: absolute;
-        inset: 0 0 0 calc(44% + clamp(2rem, 4vw, 4rem));
-        display: grid;
-        grid-template-rows: auto auto;
-        align-content: center;
-        height: auto;
-        overflow: visible;
-        visibility: hidden;
-        opacity: 0;
+    .projects summary,
+    .project-links {
+        padding-block: clamp(0.4rem, 1.4svh, 0.8rem);
     }
-    /* The first picture shows until another project is pointed at or focused. */
-    .projects:not(:has(li:is(:hover, :focus-within))) li:first-child figure,
-    .projects li:is(:hover, :focus-within) figure {
-        visibility: visible;
-        opacity: 1;
-    }
-    .projects:has(li:hover) li:focus-within:not(:hover) figure {
-        visibility: hidden;
-        opacity: 0;
-    }
-    .projects figure > :is(img, svg) {
-        height: auto;
-        max-height: min(56svh, 36rem);
-        object-fit: contain;
-        object-position: left;
-    }
-    .projects figcaption {
-        display: block;
-        margin-top: 0.75rem;
-        color: var(--soft);
-        font-size: 1.0625rem;
-    }
-    .crops {
-        gap: 0.75rem 1rem;
-        height: auto;
+    figure > :is(img, svg) {
+        width: auto;
+        max-height: min(46svh, 30rem);
     }
     .crops img {
-        height: min(22svh, 14.5rem);
+        height: min(18svh, 12rem);
     }
-    .crops span {
-        display: block;
-        font-size: 1.0625rem;
+
+    /* A click keeps a project open. Another one that is pointed at covers it until the pointer leaves. */
+    .projects li:has(details[open]) {
+        background: var(--tint);
     }
-    .more {
-        grid-template-columns: 1.35fr 1.35fr 1fr;
-        gap: 2rem;
-        padding-top: clamp(1rem, 3svh, 1.75rem);
-        border-top: 1px solid var(--line);
+    .sheet:has(details[open]) .about {
+        visibility: hidden;
     }
-    .projects li:last-child {
-        border-bottom: 0;
+}
+@media (width >= 60rem) and (height >= 34rem) and (hover: hover) {
+    .hint::after {
+        content: 'Point at one to see more, click to keep it open.';
+    }
+    .projects li:hover {
+        background: var(--tint);
+    }
+    .projects li:hover details::details-content {
+        content-visibility: visible;
+    }
+    .projects:has(li:hover) li:not(:hover) .panel,
+    .sheet:has(.projects li:hover) .about {
+        visibility: hidden;
     }
 }
 @media (width >= 60rem) and (height >= 34rem) and ((width < 78rem) or (height < 50rem)) {
     body {
-        font-size: 1.0625rem;
+        font-size: 1rem;
         line-height: 1.4;
     }
-    .more,
-    .crops span,
-    .projects figcaption {
-        font-size: 0.9375rem;
+    figcaption,
+    .crops span {
+        font-size: 0.875rem;
     }
-}
-@media (width >= 60rem) and (height >= 34rem) and (prefers-reduced-motion: no-preference) {
-    .projects figure {
-        transition: opacity 0.2s;
+    .projects summary {
+        padding-right: 8rem;
     }
 }
 

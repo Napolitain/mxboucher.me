@@ -5,9 +5,13 @@ for something far simpler (D-019). They stay here and at `/lab`, to borrow from 
 
 ## 0. Paper (current)
 
-One screen without scrolling on a computer: words on the left, one large picture on the right, and
-experience, more projects and contact below, because the first version felt almost too empty. Pointing at a project, or
-reaching it with the keyboard, shows its picture. On a phone each picture is a small preview.
+One screen without scrolling on a computer. The left side has the name, one short row per project and the
+contact links, and it never moves. The right side shows the experience, or the picture and text of the
+project that is pointed at. A click or the Enter key keeps a project open. On a phone, a tap opens a project
+below its name.
+
+Each project is a `<details>` element, so all of this works without scripts. Browsers that do not know
+`::details-content` need a click instead of pointing.
 
 - One serif typeface, two weights, and plain sentences. No slogans, no third person (D-023).
 - Almost no color of its own, so that the pictures of the projects carry it.

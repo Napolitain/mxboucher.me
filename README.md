@@ -25,6 +25,9 @@ keeps earlier, richer versions, which search engines are told to skip.
 `pnpm run deploy` builds the site, checks it and publishes it to mxboucher.me. It needs a Cloudflare sign-in
 (`pnpm exec wrangler login`). Pushing to GitHub runs the checks but does not publish.
 
+To add a project, write its Markdown file in `src/content/projects/` and give it a picture in
+[Picture.astro](src/paper/Picture.astro). The browser tests check that every text fits on the screen.
+
 ## Where things are
 
 ```text
@@ -57,5 +60,6 @@ The fonts are [Source Serif 4](https://github.com/adobe-fonts/source-serif) and,
 are in `src/assets/fonts/`. A character outside that set shows in another font: make a new subset from
 the `@fontsource-variable` packages if you need one.
 
-The camera pictures come from the public realdetail site, and the encoder curves from a published
+The pictures of Liquipedia Calendar, Snowball Run and Virtual Piano come from the README and the demo videos
+of those projects. The camera pictures come from the public realdetail site, and the encoder curves from a published
 codec-bench run, named in [encoders.json](src/paper/encoders.json).
