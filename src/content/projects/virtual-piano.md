@@ -1,6 +1,6 @@
 ---
 title: Virtual Piano
-order: 5
+order: 6
 summary: piano with hand tracking
 question: Can you learn the piano without a piano?
 fields: [C#, Unity, Leap Motion]

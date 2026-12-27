@@ -1,6 +1,6 @@
 ---
 title: Liquipedia Calendar
-order: 4
+order: 5
 summary: esports matches
 question: When does your favorite player play next?
 fields: [Go, Google Cloud, Memcached]

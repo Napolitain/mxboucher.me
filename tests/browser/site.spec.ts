@@ -1,6 +1,14 @@
 import { expect, test } from '@playwright/test';
 
-const names = ['realdetail', 'codec-bench', 'twoptimizer', 'Liquipedia Calendar', 'Virtual Piano'];
+const names = [
+    'realdetail',
+    'codec-bench',
+    'twoptimizer',
+    'NixOS hardening',
+    'Liquipedia Calendar',
+    'Virtual Piano',
+];
+const hidden = 'NixOS hardening';
 
 test('says who, what and how to get in touch, and only that', async ({ page }) => {
     await page.goto('/');
@@ -14,15 +22,18 @@ test('says who, what and how to get in touch, and only that', async ({ page }) =
     await expect(page.locator('.projects strong')).toHaveText(names);
 });
 
-test('every project links to its repository, and to its website if it has one', async ({
+test('every project links to its repository or says that it is private, and to its website if any', async ({
     page,
 }) => {
     await page.goto('/');
-    for (const name of names) {
+    for (const name of names.filter((name) => name !== hidden)) {
         const repository = page.getByRole('link', { name: `GitHub repository of ${name}` });
         await expect(repository).toBeVisible();
         await expect(repository).toHaveAttribute('href', /^https:\/\/github\.com\//);
     }
+    const row = page.locator('.projects li').filter({ hasText: hidden });
+    await expect(row.locator('.project-links')).toHaveText('Private');
+    await expect(row.getByRole('link')).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Website of' })).toHaveCount(2);
 });
 

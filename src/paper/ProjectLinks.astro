@@ -13,7 +13,11 @@ const { title, github, website } = Astro.props;
             Website
         </a>
     )}
-    <a href={github} aria-label={`GitHub repository of ${title}`}>
-        GitHub
-    </a>
+    {github === 'private' ? (
+        <span>Private</span>
+    ) : (
+        <a href={github} aria-label={`GitHub repository of ${title}`}>
+            GitHub
+        </a>
+    )}
 </span>

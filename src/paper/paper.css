@@ -134,6 +134,7 @@ button:hover {
     font-weight: 600;
 }
 .projects summary span,
+.project-links span,
 .about span,
 figcaption,
 .fields {

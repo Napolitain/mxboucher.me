@@ -21,7 +21,7 @@ const entries = await Promise.all(
                     <strong>{title}</strong> <span>{summary}</span>
                 </summary>
                 <div class="panel">
-                    <Picture project={id} />
+                    {github !== 'private' && <Picture project={id} />}
                     <div class="story">
                         <Content />
                         <p class="fields">{fields.join(', ')}</p>
