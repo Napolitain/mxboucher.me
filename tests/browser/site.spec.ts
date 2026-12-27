@@ -1,13 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const names = [
-    'realdetail',
-    'codec-bench',
-    'twoptimizer',
-    'Liquipedia Calendar',
-    'Snowball Run',
-    'Virtual Piano',
-];
+const names = ['realdetail', 'codec-bench', 'twoptimizer', 'Liquipedia Calendar', 'Virtual Piano'];
 
 test('says who, what and how to get in touch, and only that', async ({ page }) => {
     await page.goto('/');
