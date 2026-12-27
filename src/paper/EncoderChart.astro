@@ -2,22 +2,33 @@
 import data from './encoders.json';
 
 const width = 620;
-const height = 560;
+const height = 520;
 const edge = { left: 44, right: 20, top: 24, bottom: 52 };
 const x = (rate: number) => edge.left + (rate / 17) * (width - edge.left - edge.right);
 const y = (quality: number) =>
     edge.top + ((100 - quality) / 42) * (height - edge.top - edge.bottom);
-const curves = data.curves.map(({ name, points }) => {
-    const places = points.map(([rate = 0, quality = 0]) => [x(rate), y(quality)] as const);
-    return { name, places, line: places.map((place) => place.map(Math.round).join(' ')).join('L') };
-});
-const keyTop = (index: number) => y(68 - index * 3);
+const formats = ['AV1', 'H.265', 'H.264'];
+const makers = ['software', 'NVIDIA', 'Apple'];
+const curves = data.curves.map(({ format, maker, points }) => ({
+    style: `curve-${formats.indexOf(format)} maker-${makers.indexOf(maker)}`,
+    line: points
+        .map(([rate = 0, quality = 0]) => `${Math.round(x(rate))} ${Math.round(y(quality))}`)
+        .join('L'),
+}));
+const key = [
+    ...formats.map((name, index) => ({ name, style: `curve-${index}` })),
+    ...makers.map((name, index) => ({ name, style: `maker-${index}` })),
+].map((entry, index) => ({
+    ...entry,
+    left: x(index < 3 ? 8.6 : 12.2),
+    top: y(70 - (index % 3) * 3.6),
+}));
 ---
 
 <svg
     viewBox={`0 0 ${width} ${height}`}
     role="img"
-    aria-label="Quality against bitrate for three encoders. AV1 gives the most quality at every bitrate shown, then H.265, then H.264."
+    aria-label="Quality against bitrate for eight encoders. NVIDIA comes close to software for AV1 and H.265. Apple gives the least quality for H.264 and H.265."
 >
     {[60, 70, 80, 90, 100].map((quality) => (
         <>
@@ -35,18 +46,13 @@ const keyTop = (index: number) => y(68 - index * 3);
     <text x={x(15)} y={height - 22} text-anchor="middle">
         15 Mbit/s
     </text>
-    {curves.map(({ places, line }, index) => (
-        <g class={`curve curve-${index}`}>
-            <path d={`M${line}`} />
-            {places.map(([left, top]) => (
-                <circle cx={left} cy={top} r="4.5" />
-            ))}
-        </g>
+    {curves.map(({ style, line }) => (
+        <path class={`curve ${style}`} d={`M${line}`} />
     ))}
-    {curves.map(({ name }, index) => (
-        <g class={`key curve-${index}`}>
-            <path d={`M${x(11)} ${keyTop(index)}h34`} />
-            <text x={x(11) + 46} y={keyTop(index) + 6}>
+    {key.map(({ name, style, left, top }) => (
+        <g class={`key ${style}`}>
+            <path d={`M${left} ${top}h34`} />
+            <text x={left + 44} y={top + 6}>
                 {name}
             </text>
         </g>

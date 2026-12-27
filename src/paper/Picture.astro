@@ -1,6 +1,7 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+import CameraChart from './CameraChart.astro';
 import EncoderChart from './EncoderChart.astro';
 import calendar from '../assets/liquipedia-calendar.webp';
 import canon from '../assets/realdetail/canon-a70.webp';
@@ -23,9 +24,13 @@ const crops = [
 ];
 const pictures: Record<string, { image?: ImageMetadata; caption: string }> = {
     realdetail: {
-        caption: 'The same few centimeters of the chart, photographed by three cameras.',
+        caption:
+            'Real detail by zoom, in lines per picture height. It falls where a photo is cropped, and jumps when the next lens takes over.',
     },
-    'codec-bench': { caption: 'Quality (VMAF) by bitrate for one test clip. Higher is better.' },
+    'codec-bench': {
+        caption:
+            'Quality (VMAF) by bitrate for one test clip. For AV1, NVIDIA encodes about 270 frames per second, software 13 to 19.',
+    },
     twoptimizer: { image: terminal, caption: 'A province solved to the proven best income.' },
     'liquipedia-calendar': {
         image: calendar,
@@ -39,6 +44,7 @@ if (!picture) throw new Error(`${project} has no picture in Picture.astro`);
 ---
 
 <figure>
+    {project === 'realdetail' && <CameraChart />}
     {project === 'realdetail' && (
         <div class="crops">
             {crops.map(({ image, name }) => (

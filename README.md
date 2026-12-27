@@ -65,5 +65,6 @@ are in `src/assets/fonts/`. A character outside that set shows in another font: 
 the `@fontsource-variable` packages if you need one.
 
 The pictures of Liquipedia Calendar, Snowball Run and Virtual Piano come from the README and the demo videos
-of those projects. The camera pictures come from the public realdetail site, and the encoder curves from a published
-codec-bench run, named in [encoders.json](src/paper/encoders.json).
+of those projects. The camera pictures and the
+curves in [cameras.json](src/paper/cameras.json) come from the public realdetail site. The encoder curves come from
+two published codec-bench runs, named in [encoders.json](src/paper/encoders.json).

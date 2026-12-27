@@ -12,9 +12,10 @@
     --soft: light-dark(#5d5c57, #a5a39c);
     --line: light-dark(#dddcd6, #393835);
     --tint: light-dark(#f1f0ea, #252523);
-    --av1: light-dark(#b3261e, #ff8a7a);
-    --h265: light-dark(#1f5fa8, #7fb5f0);
-    --h264: light-dark(#6b6a64, #aaa89f);
+    --red: light-dark(#b3261e, #ff8a7a);
+    --blue: light-dark(#1f5fa8, #7fb5f0);
+    --grey: light-dark(#6b6a64, #aaa89f);
+    --green: light-dark(#23764a, #7ccb9d);
 }
 :root[data-theme='light'] {
     color-scheme: light;
@@ -164,6 +165,7 @@ figcaption {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.5rem 0.75rem;
+    margin-top: 0.75rem;
 }
 .crops img {
     width: 100%;
@@ -194,19 +196,23 @@ figcaption {
     stroke-width: 3;
     stroke-linejoin: round;
 }
-.curve circle {
-    fill: currentcolor;
-    stroke: var(--page);
-    stroke-width: 2;
-}
 .curve-0 {
-    color: var(--av1);
+    color: var(--red);
 }
 .curve-1 {
-    color: var(--h265);
+    color: var(--blue);
 }
 .curve-2 {
-    color: var(--h264);
+    color: var(--grey);
+}
+.curve-3 {
+    color: var(--green);
+}
+.maker-1 {
+    stroke-dasharray: 11 6;
+}
+.maker-2 {
+    stroke-dasharray: 2 5;
 }
 svg text {
     fill: var(--soft);
@@ -265,8 +271,14 @@ svg text {
         width: auto;
         max-height: min(46svh, 30rem);
     }
+    .crops {
+        grid-template-columns: repeat(4, 1fr);
+    }
     .crops img {
-        height: min(18svh, 12rem);
+        height: min(12svh, 8rem);
+    }
+    figure:has(.crops) > svg {
+        max-height: min(33svh, 21rem);
     }
 
     /* A click keeps a project open. Another one that is pointed at covers it until the pointer leaves. */
@@ -300,6 +312,9 @@ svg text {
     figcaption,
     .crops span {
         font-size: 0.875rem;
+    }
+    figure:has(.crops) > svg {
+        max-height: 27svh;
     }
     .projects summary {
         padding-right: 8rem;

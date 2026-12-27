@@ -1,0 +1,58 @@
+---
+import data from './cameras.json';
+
+const width = 700;
+const height = 320;
+const edge = { left: 52, right: 184, top: 14, bottom: 40 };
+const most = 5000;
+const first = Math.log(13);
+const x = (zoom: number) =>
+    edge.left +
+    ((Math.log(zoom) - first) / (Math.log(150) - first)) * (width - edge.left - edge.right);
+const y = (detail: number) => edge.top + (1 - detail / most) * (height - edge.top - edge.bottom);
+const lines = data.cameras.map(({ name, detail }) => ({
+    name,
+    end: y(detail.at(-1) ?? 0),
+    line: detail
+        .flatMap((value, index) =>
+            value === null
+                ? []
+                : [`${x(data.zooms[index] ?? 0).toFixed(1)} ${Math.round(y(value))}`],
+        )
+        .join('L'),
+}));
+// The cameras are sorted from most to least detail at 150 mm. Names keep one line of text between them.
+let last = 0;
+const names = lines.map(({ end }) => (last = Math.max(end, last + 22)));
+---
+
+<svg
+    viewBox={`0 0 ${width} ${height}`}
+    role="img"
+    aria-label="Real detail against zoom for four cameras. The Sony A7R V shows the most from 26 to 150 mm. The phones lose detail as they zoom, until their next lens takes over."
+>
+    {[0, 1000, 2000, 3000, 4000, 5000].map((detail) => (
+        <>
+            <path class="grid" d={`M${edge.left} ${y(detail)}H${width - edge.right}`} />
+            <text x={edge.left - 8} y={y(detail) + 5} text-anchor="end">
+                {detail}
+            </text>
+        </>
+    ))}
+    {[14, 24, 35, 50, 85].map((zoom) => (
+        <text x={x(zoom)} y={height - 14} text-anchor="middle">
+            {zoom}
+        </text>
+    ))}
+    <text x={x(150)} y={height - 14} text-anchor="middle">
+        150 mm
+    </text>
+    {lines.map(({ name, line }, index) => (
+        <g class={`key curve-${index}`}>
+            <path class="curve" d={`M${line}`} />
+            <text x={width - edge.right + 8} y={(names[index] ?? 0) + 6}>
+                {name}
+            </text>
+        </g>
+    ))}
+</svg>
